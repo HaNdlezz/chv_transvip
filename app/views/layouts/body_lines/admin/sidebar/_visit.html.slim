@@ -1,0 +1,33 @@
+div#sidebar style="min-height: 716px; z-index: 9;" class="w-64 fixed pt-20 dark:bg-slate-900 dark:text-slate-400 light:gradient light:text-white shadow-md h-full flex-col justify-between hidden sm:flex transition duration-150 ease-in-out"
+  / .flex.items-center.justify-center.mt-10
+  /   img.h-6 src="https://premium-tailwindcomponents.netlify.app/assets/svg/tailwindcomponent-light.svg"
+  button#openSideBar.bg-slate-300.h-10.w-10.absolute.right-0.mt-0.-mr-10.flex.items-center.shadow.rounded-tr.rounded-br.justify-center.cursor-pointer.focus:outline-none.focus:ring-2.focus:ring-offset-2.rounded.focus:ring-gray-800 aria-label="toggle sidebar" onclick="sidebarHandler('open')" style="background: dimgray;"
+    img[src="https://tuk-cdn.s3.amazonaws.com/can-uploader/light_with_icons_at_bottom-svg7.svg" alt="toggler"]
+  button#closeSideBar.bg-slate-300.hidden.h-10.w-10.absolute.right-0.mt-0.-mr-10.flex.items-center.shadow.rounded-tr.rounded-br.justify-center.cursor-pointer aria-label="Close sidebar" onclick="sidebarHandler('close')" style="background: dimgray;"
+    img[src="https://tuk-cdn.s3.amazonaws.com/can-uploader/light_with_icons_at_bottom-svg8.svg" alt="cross"]
+  nav
+    div
+      = link_to 'javascript:void(0)', class: 'w-full flex items-center py-3 px-6 cursor-pointer hover:bg-gray-700 hover:text-gray-100 focus:outline-none opacity-50', style: 'opacity: 0.5;', data: { turbo: false } do
+        span.flex.items-center
+          svg.h-5.w-5 fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" 
+            path stroke="currentColor" stroke-width="2" d="M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round" 
+        span.mx-4.font-medium
+          = I18n.t('views.mass_uploads.new.title').include?('missing') ? 'Nueva carga masiva' : I18n.t('views.mass_uploads.new.title')
+    div
+      = link_to 'javascript:void(0)', class: 'w-full flex items-center py-3 px-6 cursor-pointer hover:bg-gray-700 hover:text-gray-100 focus:outline-none opacity-50', style: 'opacity: 0.5;', data: { turbo: false } do
+        span.flex.items-center
+          svg.h-5.w-5 fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" 
+            path stroke="currentColor" stroke-width="2" d=("M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z") stroke-linecap="round" stroke-linejoin="round" 
+        span.mx-4.font-medium
+          = I18n.t('views.trip_requests.new').include?('missing') ? 'Nueva solicitud de viaje' : I18n.t('views.trip_requests.new')
+    .hidden.sm:block aria-hidden="true" 
+      .px-6
+        .border-t.border-gray-200
+
+  .absolute.bottom-0.my-8
+    = link_to admin_user_path(current_user), class: "flex items-center py-2 px-8 hover:text-gray-200", data: { turbo: false } do
+      / img.h-6.w-6.rounded-full.mr-3.object-cover src="https://lh3.googleusercontent.com/a-/AOh14Gi0DgItGDTATTFV6lPiVrqtja6RZ_qrY91zg42o-g" alt="avatar"
+      svg.h-6.w-6 fill="none" stroke="currentColor" stroke-width="2" viewbox=("0 0 24 24") xmlns="http://www.w3.org/2000/svg" 
+        path d=("M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z") stroke-linecap="round" stroke-linejoin="round" 
+      span.ml-2
+        = current_user.default_name

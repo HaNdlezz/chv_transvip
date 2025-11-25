@@ -1,0 +1,24 @@
+.px-4.py-5.sm:p-6
+  h2.text-xl.mb-6 style="font-size: x-large;" = "#{t('views.site_configs.site_config_info')}: #{site_config.id}"
+  .grid.grid-cols-6.gap-6.mb-6
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.site_config.main_title')}: "
+      p.text-sm.font-medium
+        = site_config.main_title
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.site_config.main_description')}: "
+      p.text-sm.font-medium style="white-space: pre-wrap;"
+        = site_config.main_description
+
+- if action_name == "show" && params[:controller].include?('site_configs')
+  .grid.grid-cols-2
+    .col-span-1
+    .col-span-1
+      .flex.flex-wrap.items-right
+        .flex.items-right
+          .px-4.py-3.sm:px-6
+            = link_to I18n.t('actions.edit'), edit_admin_site_config_path(site_config),
+                class: "inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500",
+                data: { turbo: false }

@@ -1,0 +1,33 @@
+es:
+  activerecord:
+    attributes:
+      mass_loader:
+        one: Cargador masivo
+        other: Carga masiva
+        id: ID
+        mass_loader: Cargador masivo
+        file: Documento
+        user_id: Usuario
+        user: Usuario
+        created_at: Creado
+        updated_at: Modificado
+  views:
+    mass_loaders:
+      new:
+        title: Carga masiva
+        description: Utilice un archivo para realizar una carga masiva de %{entity}
+      show:
+        title: "Validaciones carga casiva Nº: %{id}"
+        description: Puede adjuntar un nuevo archivo para su validación
+        modal:
+          title: ¿Desea cargar los datos validados?
+          description: Solo se cargaran %{entity} que hayan sido correctamente validadas/os
+        buttons:
+          load: Cargar archivo
+          load_validated: Cargar validadas/os
+      buttons:
+        load: Cargador masivo
+      loader:
+        title: Carga masiva %{entity}
+        label: Archivo XLSM
+        description: Solo archivo xlsx, xlsm o csv proveido por el sistema

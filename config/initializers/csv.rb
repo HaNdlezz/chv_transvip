@@ -1,0 +1,1 @@
+CSV::Converters[:symbol] = ->(value) { value.to_sym rescue value }

@@ -1,0 +1,21 @@
+div data-controller="modal" data-modal-allow-background-close="false"
+  div
+    .w-4/5.mx-auto
+      .md:grid.md:grid-cols-3.md:gap-6
+        .mt-5.md:mt-0.md:col-span-3
+          = render "updater"
+    = turbo_frame_tag 'trip_requests_mass_updater_frame' do
+      div
+        - if @trip_requests.size.positive?
+          = render 'validation_table'
+      .hidden.animated.fadeIn.fixed.inset-0.overflow-y-auto.flex.items-center.justify-center data-action=("click->modal#closeBackground keyup@window->modal#closeWithKeyboard") data-modal-target="container" style=("z-index: 9999;")
+        .max-h-screen.w-full.max-w-lg.relative
+          .m-1.bg-white.rounded.shadow
+            .p-8
+              h2.text-xl.mb-4 = t('views.mass_updates.show.modal.title')
+              p.mb-4 = t('views.mass_updates.show.modal.description')
+              .flex.justify-end.items-center.flex-wrap.mt-6
+                .pr-2
+                  button.bg-gray-400.hover:bg-gray-700.text-white.font-bold.py-2.px-4.rounded data-action="click->modal#close" Cerrar
+                button.bg-indigo-600.hover:bg-indigo-700.text-white.font-bold.py-2.px-4.rounded data-action="click->modal#sendMassUpdate" data-url="#{mass_update_admin_mass_updates_path}"
+                  = t('views.mass_updates.show.buttons.create_validated')

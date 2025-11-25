@@ -1,0 +1,82 @@
+div#sidebar style="min-height: 716px; z-index: 9;" class="w-64 fixed pt-20 dark:bg-slate-900 dark:text-slate-400 light:gradient light:text-white shadow-md h-full flex-col justify-between hidden sm:flex transition duration-150 ease-in-out"
+  / .flex.items-center.justify-center.mt-10
+  /   img.h-6 src="https://premium-tailwindcomponents.netlify.app/assets/svg/tailwindcomponent-light.svg"
+  button#openSideBar.bg-slate-300.h-10.w-10.absolute.right-0.mt-0.-mr-10.flex.items-center.shadow.rounded-tr.rounded-br.justify-center.cursor-pointer.focus:outline-none.focus:ring-2.focus:ring-offset-2.rounded.focus:ring-gray-800 aria-label="toggle sidebar" onclick="sidebarHandler('open')" style="background: dimgray;"
+    img[src="https://tuk-cdn.s3.amazonaws.com/can-uploader/light_with_icons_at_bottom-svg7.svg" alt="toggler"]
+  button#closeSideBar.bg-slate-300.hidden.h-10.w-10.absolute.right-0.mt-0.-mr-10.flex.items-center.shadow.rounded-tr.rounded-br.justify-center.cursor-pointer aria-label="Close sidebar" onclick="sidebarHandler('close')" style="background: dimgray;"
+    img[src="https://tuk-cdn.s3.amazonaws.com/can-uploader/light_with_icons_at_bottom-svg8.svg" alt="cross"]
+  nav
+    div
+      = link_to new_admin_mass_upload_path, class: 'w-full flex items-center py-3 px-6 cursor-pointer hover:bg-gray-700 hover:text-gray-100 focus:outline-none', data: { turbo: false } do
+        span.flex.items-center
+          svg.h-5.w-5 fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" 
+            path stroke="currentColor" stroke-width="2" d="M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round" 
+        span.mx-4.font-medium
+          = I18n.t('views.mass_uploads.new.title').include?('missing') ? 'Nueva carga masiva' : I18n.t('views.mass_uploads.new.title')
+    div
+      = link_to new_admin_trip_request_path, class: 'w-full flex items-center py-3 px-6 cursor-pointer hover:bg-gray-700 hover:text-gray-100 focus:outline-none', data: { turbo: false } do
+        span.flex.items-center
+          svg.h-5.w-5 fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" 
+            path stroke="currentColor" stroke-width="2" d=("M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z") stroke-linecap="round" stroke-linejoin="round" 
+        span.mx-4.font-medium
+          = I18n.t('views.trip_requests.new').include?('missing') ? 'Nueva solicitud de viaje' : I18n.t('views.trip_requests.new')
+    div
+      = link_to new_special_admin_trip_requests_path, class: 'w-full flex items-center py-3 px-6 cursor-pointer hover:bg-gray-700 hover:text-gray-100 focus:outline-none', data: { turbo: false } do
+        span.flex.items-center
+          svg.h-5.w-5 fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" 
+            path stroke="currentColor" stroke-width="2" d=("M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z") stroke-linecap="round" stroke-linejoin="round" 
+        span.mx-4.font-medium
+          = I18n.t('views.trip_requests.specials').include?('missing') ? 'Carga de v. especial' : I18n.t('views.trip_requests.specials')
+    .hidden.sm:block aria-hidden="true" 
+      .px-6
+        .border-t.border-gray-200
+
+    div x-data="{ open: false }"
+      button @click="open = !open" class="w-full flex justify-between items-center py-3 px-6 cursor-pointer hover:bg-gray-700 hover:text-gray-100 focus:outline-none"
+        span.flex.items-center
+          svg.h-5.w-5 viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+            path d="M19 11H5M19 11C20.1046 11 21 11.8954 21 13V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V13C3 11.8954 3.89543 11 5 11M19 11V9C19 7.89543 18.1046 7 17 7M5 11V9C5 7.89543 5.89543 7 7 7M7 7V5C7 3.89543 7.89543 3 9 3H15C16.1046 3 17 3.89543 17 5V7M7 7H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          span.mx-4.font-medium
+            = I18n.t('components.sidebar.menu_groups.management')
+        span
+          svg.h-4.w-4 viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+            path x-show="! open" d="M9 5L16 12L9 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"
+            path x-show="open" d="M19 9L12 16L5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+
+      div x-show="open"
+        = link_to admin_trip_requests_path(q: { aditional_eq: true }), class: 'py-2 px-16 block text-sm hover:bg-blue-500 hover:text-white', data: { turbo: false } do
+          = I18n.t("views.trip_requests.aditionals").include?('missing') ? str : I18n.t("views.trip_requests.aditionals")
+        = link_to admin_trip_requests_path(q: { special_eq: true }), class: 'py-2 px-16 block text-sm hover:bg-blue-500 hover:text-white', data: { turbo: false } do
+          = I18n.t("views.trip_requests.special_trips").include?('missing') ? str : I18n.t("views.trip_requests.special_trips")
+        - %w[trip_requests passengers addresses cost_centers trip_providers drivers transport_fees communes business_areas regions].each do |str|
+          = link_to send("admin_#{str}_path"), class: 'py-2 px-16 block text-sm hover:bg-blue-500 hover:text-white', data: { turbo: false } do
+            = I18n.t("views.#{str}.index").include?('missing') ? str : I18n.t("views.#{str}.index")
+        - if SiteConfig.default
+          = link_to admin_site_config_path(SiteConfig.default), class: 'py-2 px-16 block text-sm hover:bg-blue-500 hover:text-white', data: { turbo: false } do
+            = I18n.t("views.site_configs.site_config").include?('missing') ? 'site_config' : I18n.t("views.site_configs.site_config")
+
+    div x-data="{ open: false }"
+      button @click="open = !open" class="w-full flex justify-between items-center py-3 px-6 cursor-pointer hover:bg-gray-700 hover:text-gray-100 focus:outline-none"
+        span.flex.items-center
+          svg.h-5.w-5 viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+            path d="M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            path d="M12 14C8.13401 14 5 17.134 5 21H19C19 17.134 15.866 14 12 14Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          span.mx-4.font-medium
+            = I18n.t('components.sidebar.menu_groups.access')
+        span
+          svg.h-4.w-4 viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+            path x-show="! open" d="M9 5L16 12L9 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"
+            path x-show="open" d="M19 9L12 16L5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+
+      div x-show="open"
+        - %w[users].each do |str|
+          = link_to send("admin_#{str}_path"), class: 'py-2 px-16 block text-sm hover:bg-blue-500 hover:text-white', data: { turbo: false } do
+            = I18n.t("views.#{str}.index").include?('missing') ? str : I18n.t("views.#{str}.index")
+
+  .absolute.bottom-0.my-8
+    = link_to admin_user_path(current_user), class: "flex items-center py-2 px-8 hover:text-gray-200", data: { turbo: false } do
+      / img.h-6.w-6.rounded-full.mr-3.object-cover src="https://lh3.googleusercontent.com/a-/AOh14Gi0DgItGDTATTFV6lPiVrqtja6RZ_qrY91zg42o-g" alt="avatar"
+      svg.h-6.w-6 fill="none" stroke="currentColor" stroke-width="2" viewbox=("0 0 24 24") xmlns="http://www.w3.org/2000/svg" 
+        path d=("M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z") stroke-linecap="round" stroke-linejoin="round" 
+      span.ml-2
+        = current_user.default_name

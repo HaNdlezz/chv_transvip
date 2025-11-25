@@ -1,0 +1,4 @@
+es:
+  http_errors:
+    not_found: La página solicitada no existe
+    internal_server_error: Lo sentimos pero algo ha salido mal

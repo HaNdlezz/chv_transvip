@@ -1,0 +1,2 @@
+= form_for(@trip_request, local: true, url: @form_url, class: "contents", data: { turbo: false }) do |form|
+  = render "form", trip_request: @trip_request, kind_of_form: 'new', form: form

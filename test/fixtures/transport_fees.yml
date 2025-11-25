@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  sector: MyString
+  commune: one
+  single_fee: 1
+  multi_fee: 1
+
+two:
+  sector: MyString
+  commune: two
+  single_fee: 1
+  multi_fee: 1

@@ -1,0 +1,14 @@
+button#dropdownDefault.bg-gray-200.transition.duration-150.ease-in-out.focus:outline-none.border.border-transparent.focus:ring-2.focus:ring-offset-2.focus:ring-indigo-700.hover:bg-gray-300.rounded.text-indigo-700.px-5.h-8.flex.items-center.text-sm data-dropdown-toggle="dropdown" type="button"
+  = t('helpers.actions.options')
+  svg.w-4.h-4.ml-2 fill="none" stroke="currentColor" viewbox=("0 0 24 24") xmlns="http://www.w3.org/2000/svg" 
+    path d=("M19 9l-7 7-7-7") stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+/! Dropdown menu
+#dropdown.z-10.hidden.bg-white.divide-y.divide-gray-100.rounded.shadow.w-44.dark:bg-gray-700
+  ul.py-1.text-sm.text-gray-700.dark:text-gray-200 aria-labelledby="dropdownDefault" 
+    li.hidden
+      = link_to t('helpers.actions.download', model: 'CSV'), send("admin_#{entity}_path", request.parameters.merge({ format: 'csv' })), target: '_blank', class: 'block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white'
+    li
+      = link_to t('helpers.actions.download', model: 'Excel'), send("admin_#{entity}_path", request.parameters.merge({ format: 'xlsx' })), target: '_blank', class: 'block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white'
+    - if %[transport_fees].include? entity
+      li
+        = link_to t("views.#{entity}.buttons.mass_create"), admin_mass_loaders_path(entity_kind: entity), data: { turbo: 'false' }, class: 'block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white'

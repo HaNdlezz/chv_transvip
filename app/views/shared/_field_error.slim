@@ -1,0 +1,4 @@
+- if resource.errors.any? && resource.errors[field].present?
+    span.flex.items-center.font-medium.tracking-wide.text-red-500.text-xs.mt-1.ml-1
+      = resource.errors[field][0]
+  

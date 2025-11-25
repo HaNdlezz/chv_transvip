@@ -1,0 +1,71 @@
+.pt-8.w-full.overflow-x-scroll
+  table.min-w-full.bg-white.dark:bg-gray-800
+    thead
+      tr.w-full.h-16.border-gray-300.border-b.py-8
+        th
+        th.pl-8.text-gray-600.dark:text-gray-400.font-normal.pr-6.text-left.text-sm.tracking-normal.leading-4.text-center[role="columnheader"]
+          = t('views.mass_updates.show.table.passenger_dni')
+        th.text-gray-600.dark:text-gray-400.font-normal.pr-6.text-left.text-sm.tracking-normal.leading-4.text-center[role="columnheader"]
+          = t('views.mass_updates.show.table.address')
+        th.text-gray-600.dark:text-gray-400.font-normal.pr-6.text-left.text-sm.tracking-normal.leading-4.text-center[role="columnheader"]
+          = t('views.mass_updates.show.table.scheduled_date')
+        th.text-gray-600.dark:text-gray-400.font-normal.pr-6.text-left.text-sm.tracking-normal.leading-4.text-center[role="columnheader"]
+          = t('views.mass_updates.show.table.scheduled_time')
+        th.text-gray-600.dark:text-gray-400.font-normal.pr-6.text-left.text-sm.tracking-normal.leading-4.text-center[role="columnheader"]
+          = t('views.mass_updates.show.table.travel_type')
+
+        th.text-gray-600.dark:text-gray-400.font-normal.pr-6.text-left.text-sm.tracking-normal.leading-4.text-center[role="columnheader"]
+          = t('views.mass_updates.show.table.arrival_time_date')
+        th.text-gray-600.dark:text-gray-400.font-normal.pr-6.text-left.text-sm.tracking-normal.leading-4.text-center[role="columnheader"]
+          = t('views.mass_updates.show.table.arrival_time_time')
+        th.text-gray-600.dark:text-gray-400.font-normal.pr-6.text-left.text-sm.tracking-normal.leading-4.text-center[role="columnheader"]
+          = t('views.mass_updates.show.table.driver')
+        th.text-gray-600.dark:text-gray-400.font-normal.pr-6.text-left.text-sm.tracking-normal.leading-4.text-center[role="columnheader"]
+          = t('views.mass_updates.show.table.state')
+    tbody
+      - @trip_requests.each do |data|
+        - trip_request = data[:trip_request]
+        - record = data[:record]
+        tr.h-20.border-gray-300.border-b data-controller="mass-upload-preview"
+          - if trip_request.errors.any?
+            td
+              div.pr-4.pl-4 data-action=("mouseenter->mass-upload-preview#show mouseleave->mass-upload-preview#hide") data-mass-upload-preview-target="element"
+                svg.jam.jam-alert.fill-red-400 height="24px" preserveaspectratio="xMinYMin" viewbox=("-2 -2 24 24") width="24px" xmlns="http://www.w3.org/2000/svg"
+                  path d=("M10 20C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm0-13a1 1 0 0 1 1 1v5a1 1 0 0 1-2 0V6a1 1 0 0 1 1-1zm0 10a1 1 0 1 1 0-2 1 1 0 0 1 0 2z")
+          - else
+            td
+              div.pr-4.pl-4
+                svg.w-6.h-6 fill="none" stroke="green" viewbox=("0 0 24 24") xmlns="http://www.w3.org/2000/svg"
+                  path d=("M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z") stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          td.pl-8.pr-6.whitespace-no-wrap class=([trip_request.errors[:passenger].any? && 'bg-red-400'])
+            p.ml-2.text-gray-800.dark:text-gray-100.tracking-normal.text-sm
+              = record[:passenger_dni]
+            #tooltip data-mass-upload-preview-target="tooltip" role="tooltip"
+              - trip_request.errors.any?
+                - trip_request.errors.messages.each do |key, errors|
+                  == "- #{TripRequest.human_attribute_name(key)}: <br/> #{errors.join("<br/>")}<br/>"
+
+          td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4.text-center class=([trip_request.errors[:address].any? && 'bg-red-400'])
+            = record[:address_street_with_number]
+            |  
+            = record[:address_complement]
+            | , 
+            = record[:address_commune]
+          td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4.text-center class=([trip_request.errors[:arrival_time].any? && 'bg-red-400'])
+            = record[:scheduled_time_date]
+          td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4.text-center class=([trip_request.errors[:arrival_time].any? && 'bg-red-400'])
+            / = Time&.at(record[:scheduled_time_time])&.to_formatted_s(:time) if record[:scheduled_time_time] && !record[:scheduled_time_time].blank?
+            = record[:scheduled_time_time]
+          td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4.text-center class=([trip_request.errors[:trip_type].any? && 'bg-orange-400'])
+            = record[:trip_type]
+          td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4.text-center class=([trip_request.errors[:arrival_time_date].any? && 'bg-red-400'])
+            = trip_request&.arrival_time&.strftime('%d-%m-%Y')
+          td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4.text-center class=([trip_request.errors[:arrival_time_time].any? && 'bg-red-400'])
+            = trip_request&.arrival_time&.to_formatted_s(:time)
+          td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4.text-center class=([trip_request.errors[:driver].any? && 'bg-red-400'])
+            = record[:driver]
+          td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4.text-center class=([trip_request.errors[:state].any? && 'bg-red-400'])
+            = record[:state]
+.pt-8.flex.justify-end
+  button.bg-indigo-600.hover:bg-indigo-700.text-white.font-bold.py-3.px-6.rounded data-action="click->modal#open"
+    span = t('views.mass_updates.show.buttons.update')

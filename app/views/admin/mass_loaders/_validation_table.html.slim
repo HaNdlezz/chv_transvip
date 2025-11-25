@@ -1,0 +1,31 @@
+.pt-8.w-full.overflow-x-scroll
+  table.min-w-full.bg-white.dark:bg-gray-800
+    thead
+      tr.w-full.h-16.border-gray-300.border-b.py-8
+        th
+        - @entity_class.new.attributes.keys.each do |attr_name|
+          th.pl-8.text-gray-600.dark:text-gray-400.font-normal.pr-6.text-left.text-sm.tracking-normal.leading-4.text-center[role="columnheader"]
+            = t("activerecord.attributes.#{@entity_kind.singularize}.#{attr_name.to_s}")
+    tbody
+      - @entities.each do |data|
+        - entity = data[@entity_kind.singularize.to_sym]
+        - record = data[:record]
+        tr.h-20.border-gray-300.border-b data-controller="mass-upload-preview"
+          - if entity.errors.any?
+            td
+              div.pr-4.pl-4 data-action=("mouseenter->mass-upload-preview#show mouseleave->mass-upload-preview#hide") data-mass-upload-preview-target="element"
+                svg.jam.jam-alert.fill-red-400 height="24px" preserveaspectratio="xMinYMin" viewbox=("-2 -2 24 24") width="24px" xmlns="http://www.w3.org/2000/svg"
+                  path d=("M10 20C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm0-13a1 1 0 0 1 1 1v5a1 1 0 0 1-2 0V6a1 1 0 0 1 1-1zm0 10a1 1 0 1 1 0-2 1 1 0 0 1 0 2z")
+          - else
+            td
+              div.pr-4.pl-4
+                svg.w-6.h-6 fill="none" stroke="green" viewbox=("0 0 24 24") xmlns="http://www.w3.org/2000/svg"
+                  path d=("M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z") stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+
+          - @entity_class.new.attributes.keys.each do |attr_name|          
+            td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4.text-center class=([entity.errors[attr_name].any? && 'bg-red-400'])
+              = attr_name.to_s.include?('_at') && record[attr_name.to_sym] ? Time.at(record[attr_name.to_sym])&.strftime('%d-%m-%Y') : record[attr_name.to_sym]
+
+.pt-8.flex.justify-end
+  button.bg-indigo-600.hover:bg-indigo-700.text-white.font-bold.py-3.px-6.rounded data-action="click->modal#open"
+    span = t('views.mass_loaders.show.buttons.load')

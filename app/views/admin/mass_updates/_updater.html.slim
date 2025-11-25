@@ -1,0 +1,20 @@
+div
+  .shadow.overflow-hidden.sm:rounded-md
+    = form_with(class: "contents", local: true, url: new_admin_mass_update_path, html: { id: 'massUpdateForm', multipart: true }, data: { 'turbo-frame' => 'trip_requests_mass_updater_frame' }) do |f|
+      .px-4.sm:p-6
+        = f.hidden_field :user_id, :value => current_user.id
+        .max-w-md.mx-auto.rounded-lg.overflow-hidden.md:max-w-xl.justify-left
+          .md:flex
+            .w-full.p-3
+              .relative.border-dotted.h-48.rounded-lg.border-dashed.border-2.border-blue-700.dark:border-gray-200.flex.justify-center.items-center
+                .absolute
+                  .flex.flex-col.items-center
+                    svg.h-6.w-6 fill="none" stroke="currentColor" stroke-width="1" viewbox=("0 0 24 24") xmlns="http://www.w3.org/2000/svg" 
+                      path class='text-blue-700 dark:text-gray-200' d=("M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z") stroke-linecap="round" stroke-linejoin="round"
+                    #user_avatar_help.mt-1.text-sm.text-gray-500 = t('views.mass_updates.updater.description')
+                    = f.label :mass_update_file, class: 'block text-gray-400 font-normal file-attachment-label'
+                      = t('views.mass_updates.updater.label')
+                = f.file_field :mass_update_file, class: "h-full w-full opacity-0 cursor-pointer", accept: 'text/csv,application/vnd.ms-excel.sheet.macroenabled.12,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+
+        .div.pt-5.flex.justify-end
+          = f.submit "Subir nuevo archivo", id: 'fileForUpdateButton', class: "justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 ml-2", data: { turbo: false }

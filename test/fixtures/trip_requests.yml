@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  passenger: one
+  address: one
+  cost_center: one
+  trip_provider: one
+  arrival_time: 2022-03-14 22:04:25
+  scheduled_time: 2022-03-14 22:04:25
+  contact_phone: MyString
+  contact_email: MyString
+
+two:
+  passenger: two
+  address: two
+  cost_center: two
+  trip_provider: two
+  arrival_time: 2022-03-14 22:04:25
+  scheduled_time: 2022-03-14 22:04:25
+  contact_phone: MyString
+  contact_email: MyString

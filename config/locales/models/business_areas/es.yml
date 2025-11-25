@@ -1,0 +1,19 @@
+es:
+  activerecord:
+    attributes:
+      business_area:
+        one: Área de negocio
+        other: Área de negocios
+        business_area: Área de negocio
+        name: Nombre
+        code: Código
+        description: Descripción
+  views:
+    business_areas:
+      index: Área de negocios
+      business_area: Área de negocio
+      business_area_info: Información del área de negocio
+      buttons:
+        create: Crear área de negocio
+      search:
+        placeholder: Buscar por nombre, código de área de negocio

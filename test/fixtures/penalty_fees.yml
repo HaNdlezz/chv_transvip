@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  trip_request: one
+  amount: 1.5
+  state: 1
+  source: 1
+
+two:
+  trip_request: two
+  amount: 1.5
+  state: 1
+  source: 1

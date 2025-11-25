@@ -1,0 +1,110 @@
+table.bg-white.dark:bg-gray-800.overflow-x-scroll style='display: block'
+  thead
+    tr.w-full.h-16.border-gray-300.border-b.py-8
+      th.pl-8.text-gray-600.dark:text-gray-400.font-normal.pr-6.text-left.text-sm.tracking-normal.leading-4
+      / TABLE CHECK BOXES
+      th.pl-8.text-gray-600.dark:text-gray-400.font-normal.pr-6.text-left.text-sm.tracking-normal.leading-4
+        / input.cursor-pointer.relative.w-5.h-5.border.rounded.border-gray-400.bg-white.dark:bg-gray-800.focus:outline-none.focus:outline-none.focus:ring-2.focus:ring-gray-400[placeholder="check box" type="checkbox" onclick="checkAll(this)"]
+        / = check_box_tag nil, nil, nil, class: 'input cursor-pointer relative w-5 h-5 border rounded border-gray-400 bg-white dark:bg-gray-800 focus:outline-none focus:outline-none focus:ring-2 focus:ring-gray-400', placeholder: "check box", onclick: "checkAll(this)"
+        = form.check_box :check_all, class: 'input cursor-pointer relative w-5 h-5 border rounded border-gray-400 bg-white dark:bg-gray-800 focus:outline-none focus:outline-none focus:ring-2 focus:ring-gray-400', placeholder: "check box", onclick: "checkAll(this)" 
+      th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+        = t('views.trip_requests.table.type_and_user')
+      th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+        = sort_link(@q, :scheduled_time)
+      th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+        = sort_link(@q, :trip_type)
+      th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+        = sort_link(@q, :user_full_name, t('activerecord.attributes.trip_request.user_id'))
+      th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+        = sort_link(@q, :requesting_area, t('activerecord.attributes.trip_request.requesting_area'))
+      th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+        = sort_link(@q, :cost_center_identification, t('activerecord.attributes.trip_request.cost_center'))
+      th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+        = sort_link(@q, :cost_center_name, t('activerecord.attributes.trip_request.cost_center_name'))
+      th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+        = sort_link(@q, :scheduled_time, t('activerecord.attributes.trip_request.scheduled_time_time'))
+      th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+        = sort_link(@q, :passenger_dni, t('activerecord.attributes.trip_request.passenger_rut'))
+      th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+        = sort_link(@q, :passenger_full_name, t('activerecord.attributes.trip_request.passenger'))
+      th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+        = sort_link(@q, :address_street, t('activerecord.attributes.trip_request.address'))
+      th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+        = sort_link(@q, :address_complement, t('activerecord.attributes.address.complement'))
+      th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+        = sort_link(@q, :address_commune_name, t('activerecord.attributes.address.commune_id'))
+      th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+        = sort_link(@q, :driver_full_name, t('activerecord.attributes.trip_request.driver'))
+      th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+        = sort_link(@q, :passenger_phone, t('activerecord.attributes.passenger.phone'))
+      th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+        = sort_link(@q, :passenger_phone, t('activerecord.attributes.trip_request.comments'))
+      th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+        = sort_link(@q, :created_at, t('activerecord.attributes.trip_request.created_at'))
+      th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+        = sort_link(@q, :updated_at, t('activerecord.attributes.trip_request.updated_at'))
+  tbody
+    - @trip_requests.each do |trip_request|
+        tr.h-24.border-gray-300.border-b
+          / TABLE CHECK BOXES
+          td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+            div class="tr-state-box w-4 #{background_class_by_state(trip_request)}"
+            / .w-1/2.float-left
+              / div class="type-of-trip-box #{type_of_trip(trip_request)}"
+              / div class="type-of-user-box #{type_of_user(trip_request)}"
+            / .flex
+            /   div class="tr-state-box w-1/4 #{background_class_by_state(trip_request)}"
+            /   .w-3/4.text-xs.pt-2.pl-2
+            /     div class="type-of-trip-box"
+            /       = type_of_trip_string(trip_request)
+            /     div class="type-of-user-box"
+            /       = type_of_user_string(trip_request)
+          td.pl-8.pr-6.text-left.whitespace-no-wrap.text-sm.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+            = form.hidden_field "trip_request[][id]", value: trip_request.id
+            input.cursor-pointer.relative.w-5.h-5.border.rounded.border-gray-400.bg-white.dark:bg-gray-800.focus:outline-none.focus:outline-none.focus:ring-2.focus:ring-gray-400[placeholder="check box" type="checkbox" onclick="tableInteract(this)" name="trip_request[][selected]"]
+            / = form.check_box :trip_request_selector, class: 'input cursor-pointer relative w-5 h-5 border rounded border-gray-400 bg-white dark:bg-gray-800 focus:outline-none focus:outline-none focus:ring-2 focus:ring-gray-400', placeholder: "check box", onclick: "tableInteract(this)"
+            / = check_box_tag nil, nil, nil, class: 'input cursor-pointer relative w-5 h-5 border rounded border-gray-400 bg-white dark:bg-gray-800 focus:outline-none focus:outline-none focus:ring-2 focus:ring-gray-400', placeholder: "check box", onclick: "tableInteract(this)"
+            / = form.check_box "trip_request[selected][]", class: 'input cursor-pointer relative w-5 h-5 border rounded border-gray-400 bg-white dark:bg-gray-800 focus:outline-none focus:outline-none focus:ring-2 focus:ring-gray-400', placeholder: "check box", onclick: "tableInteract(this)"
+          td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+            .flex
+              .w-full.text-xs.pt-2
+                div class="type-of-trip-box"
+                  = type_of_trip_string(trip_request)
+                div class="type-of-user-box"
+                  = type_of_user_string(trip_request)
+          td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+            = trip_request.scheduled_time&.strftime('%d-%m-%Y')
+          td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+            = trip_request.translated(:trip_type)
+          td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+            = trip_request.user&.full_name
+          td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+            = trip_request.requesting_area
+          td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+            = trip_request.cost_center&.identification
+          td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+            = trip_request.cost_center&.name || trip_request.cost_center&.description
+          td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+            = trip_request.scheduled_time&.strftime('%H:%M')
+          td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+            = trip_request.passenger&.dni
+          td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+            = trip_request.passenger&.full_name
+          td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+            = trip_request.address&.street_with_number
+          td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+            = trip_request.address&.complement
+          td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+            = trip_request.address&.commune&.name
+          td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+            = trip_request.driver&.full_name
+          td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+            = trip_request.passenger&.phone
+          td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+            = trip_request.trip_request_comments.last&.text
+          td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+            = trip_request.created_at&.strftime('%d-%m-%Y %H:%M')
+          td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+            = trip_request.updated_at&.strftime('%d-%m-%Y %H:%M')
+          td
+            = render 'dropdown_actions', resource: trip_request

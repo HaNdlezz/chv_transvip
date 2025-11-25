@@ -1,0 +1,33 @@
+es:
+  activerecord:
+    attributes:
+      trip_provider:
+        one: Proveedor de viajes
+        other: Proveedores de viajes
+        id: ID
+        trip_provider: Proveedor de viajes
+        name: Nombre
+        description: Descripción
+        contact_name: Nombre de contacto
+        contact_phone: Teléfono de contacto
+        contact_email: Email de contacto
+        created_at: Creado
+        updated_at: Modificado
+        active: Activo
+        actives:
+          true: Activo
+          false: Inactivo
+  views:
+    trip_providers:
+      index: Proveedores de viajes
+      trip_provider: Proveedor de viajes
+      trip_provider_info: Información del proveedor de viajes
+      buttons:
+        create: Crear proveedor de viaje
+      search:
+        placeholder: Buscar por nombre, descripción, nombre de contacto, teléfono de contacto, email de contacto
+      form_help_message: Información que debe rellenar el proveedor
+  controllers:
+    trip_providers:
+      new: Información de viaje
+      edit: Información de viaje

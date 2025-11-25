@@ -1,0 +1,67 @@
+es:
+  activerecord:
+    attributes:
+      penalty_fee:
+        one: Multa
+        other: Multas
+        id: ID
+        penalty_fee: Multa
+        state: Estado
+        source: Fuente
+        amount: Monto
+        user_id: Usuario
+        sources:
+          provider: Proveedor
+          chv: CHV
+        states:
+          not_applied: Sin aplicar
+          accepted: Aceptado
+          rejected: Rechazado
+        reason_by_combined:
+          pickup:
+            provider:
+              default: No avisa
+              default_2: No sale del domicilio
+            chv:
+              default: No realiza viaje
+              default_2: Tiempo de viaje
+              default_3: Retraso
+          delivery:
+            provider:
+              default: No avisa
+              default_2: Sin solicitud
+            chv:
+              default: Tiempo de espera
+              default_2: Tiempo de viaje
+        created_at: Creado
+        updated_at: Modificado
+  views:
+    penalty_fees:
+      index: Multas
+      penalty_fee: Multa
+      penalty_fee_info: Información de multa
+      buttons:
+        create: Crear multa
+      form:
+        placeholder: Seleccione un multa
+      search:
+        no_result: No hay resultados que coincidan con la búsqueda
+        placeholder: Buscar por nombre, identificación, email de contacto, teléfono de contacto, marca del vehículo, modelo del vehículo, patente del vehículo, descripción del vehículo...
+  controllers:
+    trip_request_penalty_fees:
+      new: Nuevo multa
+      update:
+        action:
+          one: Modificar multa
+          other: Modificar multa
+        success: Multa actualizada exitosamente
+        error: No se pudo actualizar la multa
+      destroy:
+        success: Multa eliminada exitosamente
+        error: Error al eliminar la multa
+      show: Detalle de multa
+      edit: Editar multa
+      all: Multas
+      create:
+        success: Multa creada exitosamente
+        error: Error al crear multa

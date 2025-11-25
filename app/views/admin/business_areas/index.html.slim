@@ -1,0 +1,46 @@
+= turbo_frame_tag 'business_areas_table_content' do
+  = render 'shared/flash_messages'
+  .w-full
+    .flex.justify-between.items-center
+      h1.font-bold.text-4xl
+        = t('activerecord.attributes.business_area.other')
+    br
+    .mx-auto.bg-white.dark:bg-gray-800.dark:bg-gray-800.shadow.rounded.p-4
+      .flex.flex-col.lg:flex-row.p-4.lg:p-8.justify-between.items-start.lg:items-stretch.w-full
+        .w-full.lg:w-3/5.flex.flex-col.lg:flex-row.items-start.lg:items-center
+          = render 'shared/search', filter_model: 'business_areas', filter_sym: BusinessArea.filter_sym
+        .w-full.lg:w-2/5.flex.flex-col.lg:flex-row.items-start.lg:items-center.justify-end
+          .flex.items-center.lg:border-l.lg:border-r.border-gray-300.py-3.lg:py-0.lg:px-6    
+            p#page-view.text-base.text-gray-600.dark:text-gray-400
+              = page_entries_info @business_areas
+              = paginate @business_areas, window: 2, resource: @business_areas
+          .lg:ml-6.flex.items-center
+            = render 'shared/download_buttons', entity: 'business_areas'
+            = link_to new_admin_business_area_path, class:'text-white ml-4 cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-700 border border-transparent bg-indigo-700 transition duration-150 ease-in-out hover:bg-indigo-600 w-8 h-8 rounded flex items-center justify-center[role="button" aria-label="add table"]', data: { turbo: false }
+                img[src="https://tuk-cdn.s3.amazonaws.com/can-uploader/compact_table_with_actions_and_select-svg7.svg" alt="plus"]
+      .w-full.overflow-x-scroll
+        table.min-w-full.bg-white.dark:bg-gray-800
+          thead
+            tr.w-full.h-16.border-gray-300.border-b.py-8
+              / th.pl-8.text-gray-600.dark:text-gray-400.font-normal.pr-6.text-left.text-sm.tracking-normal.leading-4
+              /   input.cursor-pointer.relative.w-5.h-5.border.rounded.border-gray-400.bg-white.dark:bg-gray-800.focus:outline-none.focus:outline-none.focus:ring-2.focus:ring-gray-400[placeholder="check box" type="checkbox" onclick="checkAll(this)"]
+              th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+                = sort_link(@q, :name)
+              th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+                = sort_link(@q, :code)
+              th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+                = t('activerecord.attributes.business_area.description')
+
+          tbody
+            - @business_areas.each do |business_area|
+                tr.h-24.border-gray-300.border-b
+                  / td.pl-8.pr-6.text-left.whitespace-no-wrap.text-sm.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+                  /   input.cursor-pointer.relative.w-5.h-5.border.rounded.border-gray-400.bg-white.dark:bg-gray-800.focus:outline-none.focus:outline-none.focus:ring-2.focus:ring-gray-400[placeholder="check box" type="checkbox" onclick="tableInteract(this)"]
+                  td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+                    = business_area.name
+                  td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+                    = business_area.code
+                  td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+                    = business_area.description ? business_area.description[0..50] : ''
+
+                  = render 'dropdown_actions', resource: business_area

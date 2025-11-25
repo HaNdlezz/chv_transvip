@@ -1,0 +1,58 @@
+div
+  .md:grid.md:grid-cols-3.md:gap-6
+    .md:col-span-1
+      .px-4.sm:px-0
+        h3.text-lg.font-medium.leading-6 = t("controllers.transport_fees.#{kind_of_form}")
+        p.mt-1.text-sm = t('views.transport_fees.form_help_message')
+    .mt-5.md:mt-0.md:col-span-2
+      .shadow.overflow-hidden.sm:rounded-md
+        .px-4.py-5.sm:p-6
+          .grid.grid-cols-6.gap-6.mb-6
+
+            .col-span-6.sm:col-span-3
+              = form.label :sector
+              = form.text_field :sector, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full"
+            / .col-span-6.sm:col-span-3
+            /   = form.label :commune_id
+            /   = form.text_field :commune_id, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full"
+            .col-span-6.sm:col-span-3
+              = form.label :commune, class: "label block text-sm font-medium"
+              = render 'commune_select', form: form, model: transport_fee
+            .col-span-6.sm:col-span-3
+              = form.label :single_fee
+              = form.number_field :single_fee, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full"
+            .col-span-6.sm:col-span-3
+              = form.label :multi_fee
+              = form.number_field :multi_fee, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full"
+
+
+.hidden.sm:block aria-hidden="true" 
+  .py-5
+    .border-t.border-gray-200
+div
+  .md:grid.md:grid-cols-3.md:gap-6
+    .md:col-span-1
+    .mt-5.md:mt-0.md:col-span-2
+      - if params[:action] == 'new'
+        .grid.grid-cols-2
+          .col-span-1
+            .px-4.py-3.text-left.sm:px-6
+              = link_to t('helpers.actions.back_to', model: t('activerecord.attributes.transport_fee.other')), admin_transport_fees_path, class: "inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500", data: { turbo: false }
+          .col-span-1
+            .px-4.py-3.text-right.sm:px-6
+              button.inline-flex.justify-center.py-2.px-4.border.border-transparent.text-white.shadow-sm.text-sm.font-medium.rounded-md.bg-indigo-600.hover:bg-indigo-700.focus:outline-none.focus:ring-2.focus:ring-offset-2.focus:ring-indigo-500 type="submit"
+                = I18n.t('helpers.submit.submit', model: I18n.t('activerecord.attributes.transport_fee.transport_fee'))
+      - else
+        .grid.grid-cols-2
+          .col-span-1
+            .flex.flex-wrap.items-left
+              .flex.items-left
+                .px-4.py-3.sm:px-6
+                  = link_to t('helpers.actions.back_to', model: t('activerecord.attributes.transport_fee.other')), admin_transport_fees_path, class: "inline-flex justify-center py-2 px-4 border dark:border-transparent bg-white shadow-sm text-sm font-medium rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500", data: { turbo: false }
+              .flex.items-left
+                .px-4.py-3.sm:px-6
+                  = link_to t('helpers.actions.show', model: t('activerecord.attributes.transport_fee.other')), admin_transport_fee_path(@transport_fee), class: "inline-flex justify-center py-2 px-4 border dark:border-transparent bg-white shadow-sm text-sm font-medium rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500", data: { turbo: false }
+          .col-span-1
+            .px-4.py-3.text-right.sm:px-6
+              button.inline-flex.justify-center.py-2.px-4.border.border-transparent.text-white.shadow-sm.text-sm.font-medium.rounded-md.bg-indigo-600.hover:bg-indigo-700.focus:outline-none.focus:ring-2.focus:ring-offset-2.focus:ring-indigo-500 type="submit"
+                = I18n.t('helpers.submit.submit', model: I18n.t('activerecord.attributes.transport_fee.transport_fee'))

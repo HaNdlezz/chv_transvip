@@ -1,0 +1,74 @@
+.px-4.py-5.sm:p-6
+  h2.text-xl.mb-6 style="font-size: x-large;" = "#{t('views.addresses.address_info')}: #{address.id}"
+  .grid.grid-cols-6.gap-6.mb-6
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.address.street')}: "
+      span.text-sm.font-medium
+        = address.street
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.address.number')}: "
+      span.text-sm.font-medium
+        = address.number
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.address.complement')}: "
+      span.text-sm.font-medium 
+        = address.complement
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium 
+        = "#{t('activerecord.attributes.address.kind')}: "
+      span.text-sm.font-medium 
+        = address.translated_kind
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium 
+        = "#{t('activerecord.attributes.address.commune')}: "
+      span.text-sm.font-medium 
+        = address.commune&.name
+
+  - if show_passenger
+    h2.mb-6 style="font-size: x-large;" = "#{t('views.addresses.passenger_info')}: "
+    .grid.grid-cols-6.gap-6
+      .col-span-6.sm:col-span-3
+        strong.text-sm.font-medium
+          = "#{t('activerecord.attributes.passenger.passenger')}: "
+        span.text-sm.font-medium
+          = address.passenger.full_name
+      .col-span-6.sm:col-span-3
+        strong.text-sm.font-medium
+          = "#{t('activerecord.attributes.passenger.dni')}: "
+        span.text-sm.font-medium 
+          = address.passenger.dni
+      .col-span-6.sm:col-span-3
+        strong.text-sm.font-medium
+          = "#{t('activerecord.attributes.passenger.phone')}: "
+        span.text-sm.font-medium 
+          = address.passenger.phone
+      .col-span-6.sm:col-span-3
+        strong.text-sm.font-medium
+          = "#{t('activerecord.attributes.passenger.email')}: "
+        span.text-sm.font-medium 
+          = address.passenger.email
+
+.grid.grid-cols-2
+  .col-span-1
+    - if action_name == "show" && params[:controller] == 'addresses'
+      .px-4.py-3.sm:px-6
+        = link_to I18n.t('actions.back'), admin_addresses_path,
+            class: "inline-flex justify-center py-2 px-4 border dark:border-transparent shadow-sm text-sm font-medium rounded-md text-black bg-white hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-6 focus:ring-indigo-500",
+            data: { turbo: false }
+  .col-span-1
+    .flex.flex-wrap.items-right
+      .flex.items-right
+        .px-4.py-3.sm:px-6
+          = link_to I18n.t('actions.edit'), edit_admin_address_path(address),
+              class: "inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500",
+              data: { turbo: false }
+      - if action_name == "show" && params[:controller] == 'addresses'
+        .flex.items-right
+          .px-4.py-3.sm:px-6
+            = button_to I18n.t('actions.destroy'), admin_address_path(address),
+                method: :delete,
+                class: "w-full overflow-hidden inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-red-400 hover:bg-red-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 flex",
+                data: { turbo: false, method: :delete }

@@ -1,0 +1,184 @@
+div
+  .md:grid.md:grid-cols-3.md:gap-6
+    .md:col-span-1
+      .px-4.sm:px-0
+        h3.text-lg.font-medium.leading-6 = t("controllers.trip_requests.#{kind_of_form}")
+        p.mt-1.text-sm = t('views.trip_requests.form_help_message')
+    .mt-5.md:mt-0.md:col-span-2
+      .shadow.overflow-hidden.sm:rounded-md
+        .px-4.py-5.sm:p-6
+          - if %w[admin colaborator].include?(current_user.primary_role) || @trip_request.user_id == current_user.id
+            .grid.grid-cols-6.gap-6.mb-6
+              - unless @special_form
+                .col-span-6.sm:col-span-3
+                  = form.label :trip_type, class: "label block text-sm font-medium"
+                  = form.collection_select(:trip_type, TripRequest.translate_enum(:trip_types), :last, :first, { },
+                    { class: "block shadow rounded-md border #{border(@trip_request, :trip_type)} outline-none px-3 py-2 mt-2 w-full text-sm font-medium" })
+              .col-span-6.sm:col-span-3
+                = form.label :scheduled_time, class: "label block text-sm font-medium"
+                = form.datetime_field :scheduled_time,
+                    class: "block shadow rounded-md border #{border(@trip_request, :scheduled_time)} outline-none px-3 py-2 mt-2 w-full text-sm font-medium"
+                = render 'shared/field_error', resource: @trip_request, field: :scheduled_time
+              .col-span-6.sm:col-span-3
+                = form.label :passenger, class: "label block text-sm font-medium"
+                = render 'shared/form_select', form: form, resource: @trip_request, field: :passenger_id, endpoint: '/admin/passengers/passengers_for_address_form'
+                = render 'shared/field_error', resource: @trip_request, field: :passenger_id
+              / .col-span-6.sm:col-span-3
+              /   = form.label :address, class: "label block text-sm font-medium"
+              /   = form.grouped_collection_select(:address_id, @passengers, :addresses, :capitalized_name, :id, :full_address,
+              /     { include_blank: 'Seleccione Dirección' },
+              /     { class: "block shadow rounded-md border #{border(@trip_request, :address)} outline-none px-3 py-2 mt-2 w-full text-sm font-medium" })
+              /   = render 'shared/field_error', resource: @trip_request, field: :address
+              .col-span-6.sm:col-span-3
+                = form.label :cost_center, class: "label block text-sm font-medium"
+                = render 'shared/form_select', form: form, resource: @trip_request, field: :cost_center_id, endpoint: '/admin/cost_centers/cost_centers_for_form'
+                = render 'shared/field_error', resource: @trip_request, field: :cost_center
+              .col-span-6.sm:col-span-3
+                = form.label :trip_provider, class: "label block text-sm font-medium"
+                = form.collection_select(:trip_provider_id, @trip_providers, :id, :name, {},
+                  { class: "block shadow rounded-md border #{border(@trip_request, :trip_provider)} outline-none px-3 py-2 mt-2 w-full text-sm font-medium" })
+                = render 'shared/field_error', resource: @trip_request, field: :trip_provider
+              .col-span-6.sm:col-span-3
+                = form.label :contact_phone, class: "label block text-sm font-medium"
+                = form.text_field :contact_phone, class: "block shadow rounded-md border #{border(@trip_request, :contact_phone)} outline-none px-3 py-2 mt-2 w-full text-sm font-medium", placeholder: '56911113333'
+                = render 'shared/field_error', resource: @trip_request, field: :contact_phone
+              .col-span-6.sm:col-span-3
+                = form.label :contact_email, class: "label block text-sm font-medium"
+                = form.text_field :contact_email, class: "block shadow rounded-md border #{border(@trip_request, :contact_email)} outline-none px-3 py-2 mt-2 w-full text-sm font-medium"
+                = render 'shared/field_error', resource: @trip_request, field: :contact_email
+              - if %w(admin colaborator).include?(current_user.primary_role)
+                .col-span-6.sm:col-span-3
+                  = form.label :state, class: "label block text-sm font-medium"
+                  = form.collection_select(:state, trip_requests_states_by_user, :last, :first, {},
+                    { class: "block shadow rounded-md border #{border(@trip_request, :state)} outline-none px-3 py-2 mt-2 w-full text-sm font-medium" })
+                  = render 'shared/field_error', resource: @trip_request, field: :state
+                - unless false
+                  .col-span-6.sm:col-span-3
+                    = form.label :aditional, class: "label block text-sm font-medium"
+                    = form.check_box :aditional, class: "block shadow rounded-md border #{border(@trip_request, :aditional)} outline-none px-3 py-2 mt-2 checked:bg-blue-500 text-sm font-medium"
+                    = render 'shared/field_error', resource: @trip_request, field: :aditional
+
+              = form.hidden_field :user_id, value: @trip_request.user_id || current_user.id
+- if @trip_request.address
+  .hidden.sm:block aria-hidden="true" 
+    .py-5
+      .border-t.border-gray-200
+  div
+    .md:grid.md:grid-cols-3.md:gap-6
+      .md:col-span-1
+        .px-4.sm:px-0
+          h3.text-lg.font-medium.leading-6 = t("controllers.addresses.#{kind_of_form}")
+          p.mt-1.text-sm = t('views.addresses.form_help_message')
+      .mt-5.md:mt-0.md:col-span-2 
+        = render('addresses_form', form: form, address: @trip_request.address)
+- if @special_form
+  .hidden.sm:block aria-hidden="true" 
+    .py-5
+      .border-t.border-gray-200
+  div
+    .md:grid.md:grid-cols-3.md:gap-6
+      .md:col-span-1
+        .px-4.sm:px-0
+          h3.text-lg.font-medium.leading-6 = t("controllers.special_trips.#{kind_of_form}")
+          p.mt-1.text-sm = t('views.special_trips.form_help_message')
+      .mt-5.md:mt-0.md:col-span-2 
+        = render('special_form', form: form, special_trip: @trip_request.special_trip, kind_of_form: kind_of_form)
+
+- if edit? && %w[admin provider].include?(current_user.primary_role)
+  .hidden.sm:block aria-hidden="true" 
+    .py-5
+      .border-t.border-gray-200
+  div
+    .md:grid.md:grid-cols-3.md:gap-6
+      .md:col-span-1
+        .px-4.sm:px-0
+          h3.text-lg.font-medium.leading-6 = t("controllers.trip_providers.#{kind_of_form}")
+          p.mt-1.text-sm = t('views.trip_providers.form_help_message')
+      .mt-5.md:mt-0.md:col-span-2 
+        = render('provider_edit_fields', form: form)
+  .hidden.sm:block aria-hidden="true" 
+    .py-5
+      .border-t.border-gray-200
+  div
+    .md:grid.md:grid-cols-3.md:gap-6
+      .md:col-span-1
+        .px-4.sm:px-0
+          h3.text-lg.font-medium.leading-6 = "#{t('views.passengers.passenger_info')}: #{form.object.passenger.id}"
+      .mt-5.md:mt-0.md:col-span-2 
+        = render('/admin/passengers/passenger', passenger: form.object.passenger, show_addresses: false)
+
+  / .hidden.sm:block aria-hidden="true" 
+  /   .py-5
+  /     .border-t.border-gray-200
+  / div
+  /   .md:grid.md:grid-cols-3.md:gap-6
+  /     .md:col-span-1
+  /       .px-4.sm:px-0
+  /         h3.text-lg.font-medium.leading-6 = t("controllers.trip_requests.penalty_fee.#{kind_of_form}")
+  /         p.mt-1.text-sm = t('views.trip_requests.penalty_fee.form_help_message')
+  /     .mt-5.md:mt-0.md:col-span-2
+  /       .grid.grid-cols-6.gap-6
+  /         .col-span-6.sm:col-span-3
+  /           = form.label :penalty_fee, class: "label block text-sm font-medium"
+  /           = form.number_field  :penalty_fee, step: 1, class: "block shadow rounded-md border #{border(@trip_request, :penalty_fee)} outline-none px-3 py-2 mt-2 w-full text-sm font-medium"
+  /           = render 'shared/field_error', resource: @trip_request, field: :penalty_fee
+  /         .col-span-6.sm:col-span-3
+  /           = form.label :penalty_fee_status, class: "label block text-sm font-medium"
+  /           = form.collection_select(:penalty_fee_status, trip_requests_penalty_fee_status_by_user, :last, :first, {},
+  /             { class: "block shadow rounded-md border #{border(@trip_request, :penalty_fee_status)} outline-none px-3 py-2 mt-2 w-full text-sm font-medium" })
+  /           = render 'shared/field_error', resource: @trip_request, field: :penalty_fee_status
+
+.hidden.sm:block aria-hidden="true" 
+  .py-5
+    .border-t.border-gray-200
+div
+  .md:grid.md:grid-cols-3.md:gap-6
+    .md:col-span-1
+      .px-4.sm:px-0
+        h3.text-lg.font-medium.leading-6 = t("controllers.trip_request_penalty_fees.all")
+        p.mt-1.text-sm = t('views.trip_request_penalty_fees.form_help_message')
+    .mt-5.md:mt-0.md:col-span-2
+      = render('trip_request_penalty_fees_form', form: form)
+
+.hidden.sm:block aria-hidden="true" 
+  .py-5
+    .border-t.border-gray-200
+div
+  .md:grid.md:grid-cols-3.md:gap-6
+    .md:col-span-1
+      .px-4.sm:px-0
+        h3.text-lg.font-medium.leading-6 = t("controllers.trip_request_comments.all")
+        p.mt-1.text-sm = t('views.trip_request_comments.form_help_message')
+    .mt-5.md:mt-0.md:col-span-2
+      = render('trip_request_comments_form', form: form)
+
+.hidden.sm:block aria-hidden="true" 
+  .py-5
+    .border-t.border-gray-200
+div
+  .md:grid.md:grid-cols-3.md:gap-6
+    .md:col-span-1
+    .mt-5.md:mt-0.md:col-span-2
+      - if params[:action].include?'new' 
+        .grid.grid-cols-2
+          .col-span-1
+            .px-4.py-3.text-left.sm:px-6
+              = link_to t('helpers.actions.back_to', model: t('activerecord.attributes.trip_request.other')), admin_trip_requests_path, class: "inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500", data: { turbo: false }
+          .col-span-1
+            .px-4.py-3.text-right.sm:px-6
+              button.inline-flex.justify-center.py-2.px-4.border.border-transparent.text-white.shadow-sm.text-sm.font-medium.rounded-md.bg-indigo-600.hover:bg-indigo-700.focus:outline-none.focus:ring-2.focus:ring-offset-2.focus:ring-indigo-500 type="submit"
+                = I18n.t('helpers.submit.submit', model: I18n.t('activerecord.attributes.trip_request.trip_request'))
+      - else
+        .grid.grid-cols-2
+          .col-span-1
+            .flex.flex-wrap.items-left
+              .flex.items-left
+                .px-4.py-3.sm:px-6
+                  = link_to t('helpers.actions.back_to', model: t('activerecord.attributes.trip_request.other')), admin_trip_requests_path, class: "inline-flex justify-center py-2 px-4 border dark:border-transparent bg-white shadow-sm text-sm font-medium rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500", data: { turbo: false }
+              .flex.items-left
+                .px-4.py-3.sm:px-6
+                  = link_to t('helpers.actions.show', model: t('activerecord.attributes.trip_request.other')), admin_trip_request_path(@trip_request), class: "inline-flex justify-center py-2 px-4 border dark:border-transparent bg-white shadow-sm text-sm font-medium rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500", data: { turbo: false }
+          .col-span-1
+            .px-4.py-3.text-right.sm:px-6
+              button.inline-flex.justify-center.py-2.px-4.border.border-transparent.text-white.shadow-sm.text-sm.font-medium.rounded-md.bg-indigo-600.hover:bg-indigo-700.focus:outline-none.focus:ring-2.focus:ring-offset-2.focus:ring-indigo-500 type="submit"
+                = I18n.t('helpers.submit.submit', model: I18n.t('activerecord.attributes.trip_request.trip_request'))

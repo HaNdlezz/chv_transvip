@@ -1,0 +1,33 @@
+es:
+  activerecord:
+    attributes:
+      transport_fee:
+        one: Tarifa de transporte
+        other: Tarifas de transporte
+        id: ID
+        transport_fee: Tarifa de transporte
+        sector: Sector
+        commune_id: Comuna
+        commune: Comuna
+        single_fee: Individual
+        multi_fee: Grupal
+        created_at: Creado
+        updated_at: Modificado
+  views:
+    transport_fees:
+      index: Tarifas de transporte
+      transport_fee: Tarifa de transporte
+      transport_fee_info: Información del Tarifa de transporte
+      buttons:
+        create: Crear Tarifa de transporte
+        mass_create: Carga masiva de tarifas
+      form:
+        placeholder: Seleccione un Tarifa de transporte
+      search:
+        no_result: No hay resultados que coincidan con la búsqueda
+        placeholder: Buscar por sector o nombre de comuna...
+      form_help_message: Las tarifas de viajes determinan los costos acumulados por los viajes en cada sector.
+  controllers:
+    transport_fees:
+      new: Añadir tarifa de viaje
+      edit: Modificar tarifa de viaje

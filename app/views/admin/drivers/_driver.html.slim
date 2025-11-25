@@ -1,0 +1,69 @@
+.px-4.py-5.sm:p-6
+  h2.text-xl.mb-6 style="font-size: x-large;" = "#{t('views.drivers.driver_info')}: #{driver.id}"
+  .grid.grid-cols-6.gap-6.mb-6
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.driver.trip_provider')}: "
+      span.text-sm.font-medium
+        = driver.trip_provider&.name
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.driver.full_name')}: "
+      span.text-sm.font-medium
+        = driver.full_name
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.driver.dni')}: "
+      span.text-sm.font-medium
+        = driver.dni
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.driver.phone')}: "
+      span.text-sm.font-medium
+        = driver.phone
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.driver.email')}: "
+      span.text-sm.font-medium
+        = driver.email
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.driver.vehicle_brand')}: "
+      span.text-sm.font-medium
+        = driver.vehicle_brand
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.driver.vehicle_model')}: "
+      span.text-sm.font-medium
+        = driver.vehicle_model
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.driver.vehicle_identification')}: "
+      span.text-sm.font-medium
+        = driver.vehicle_identification
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.driver.vehicle_description')}: "
+      span.text-sm.font-medium
+        = driver.vehicle_description
+
+- if action_name == "show" && params[:controller].include?('drivers')
+  .grid.grid-cols-2
+    .col-span-1
+      .px-4.py-3.sm:px-6
+        = link_to I18n.t('actions.back'), admin_drivers_path,
+            class: "inline-flex justify-center py-2 px-4 border dark:border-transparent shadow-sm text-sm font-medium rounded-md text-black bg-white hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-6 focus:ring-indigo-500",
+            data: { turbo: false }
+    .col-span-1
+      .flex.flex-wrap.items-right
+        .flex.items-right
+          .px-4.py-3.sm:px-6
+            = link_to I18n.t('actions.edit'), edit_admin_driver_path(driver),
+                class: "inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500",
+                data: { turbo: false }
+        .flex.items-right
+          .px-4.py-3.sm:px-6
+            = button_to I18n.t('actions.destroy'), admin_driver_path(driver),
+                method: :delete,
+                class: "w-full overflow-hidden inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-red-400 hover:bg-red-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 flex",
+                data: { turbo: false, method: :delete }

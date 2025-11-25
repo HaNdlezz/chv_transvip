@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  trip_request: one
+  address: one
+  comeback: false
+  companions: 1
+  service: 1
+  vehicle: 1
+
+two:
+  trip_request: two
+  address: two
+  comeback: false
+  companions: 1
+  service: 1
+  vehicle: 1

@@ -1,0 +1,18 @@
+= form.fields_for :address do |address_form|
+  .grid.grid-cols-6.gap-6
+    .col-span-6.sm:col-span-4
+      = address_form.label :street, class: "label block text-sm font-medium"
+      = address_form.text_field :street, class: "mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md", autocomplete: "street"
+      = render 'shared/field_error', resource: address, field: :street
+    .col-span-6.sm:col-span-2
+      = address_form.label :number, class: "label block text-sm font-medium"
+      = address_form.text_field :number, class: "mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md", autocomplete: "number"
+      = render 'shared/field_error', resource: address, field: :number
+    .col-span-6.sm:col-span-2
+      = address_form.label :commune_id, class: "label block text-sm font-medium"
+      = render 'admin/addresses/commune_select', form: address_form, address: address
+      = render 'shared/field_error', resource: address, field: :commune_id
+    .col-span-6.sm:col-span-4
+      = address_form.label :complement, class: "label block text-sm font-medium"
+      = address_form.text_field :complement, class: "mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md", autocomplete: "complement"
+      = render 'shared/field_error', resource: address, field: :complement

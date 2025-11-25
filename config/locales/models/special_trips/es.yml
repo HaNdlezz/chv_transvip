@@ -1,0 +1,144 @@
+es:
+  activerecord:
+    attributes:
+      special_trip:
+        special_trip: Viaje especial
+        one: Viaje especial
+        other: Viajes especiales
+        address:
+          id: Dirección de retorno
+          commune: Comuna de retorno
+        id: ID
+        passenger: Nombre pasajero
+        passenger_rut: RUT pasajero
+        requesting_area: Área solicitante
+        cost_center: Centro de costos
+        cost_center_name: Nombre CECO
+        user_id: Nombre Solicitante
+        trip_provider: Proveedor
+        arrival_time: Llegada real
+        contact_phone: Teléfono
+        contact_email: Email
+        scheduled_time: Fecha
+        scheduled_time_time: Hora programada salida/llegada
+        trip_type: Tipo servicio
+        aditional: Adicional
+        comments: Observaciones
+        time_track_difference: Diferencia de tiempo
+        provider_request: Solicitud de proveedor
+        provider_requests:
+          true: Si
+          false: No
+        aditionals:
+          true: Si
+          false: No
+        acceptance: Aceptación de coordinador
+        acceptances:
+          true: Si
+          false: No
+        created_at: Creado
+        updated_at: Modificado
+        trip_types:
+          delivery: Reparto
+          pickup: Recogida
+        driver: Conductor
+        state: Estado
+        cost: Costo del viaje
+        penalty_fee: Monto multa
+        states:
+          created: En espera
+          approved: Aprobado
+          rejected: Rechazado
+          suspended: Suspendido
+          penalty: Multado
+        provider_complement: Complemento
+        special: Especial
+        specials:
+          true: Si
+          false: No
+        comeback: Retorno
+        comebacks:
+          true: Si
+          false: No
+        vehicle: Tipo de vehículo
+        vehicles:
+          van: Van
+          car: Auto
+        service: Tipo de Servicio
+        services:
+          simple: Traslado simple
+          airport: Traslado aeropuerto
+          short: Pauta corta
+          long: Pauta larga
+        companions: N° Acompañantes
+  controllers:
+    special_trips:
+      new: Viaje especial
+      new_special: Carga de viaje especial
+      update:
+        action:
+          one: Modificar viaje especial
+          other: Modificar solicitudes de viaje
+        success: Viaje actualizado exitosamente
+        error: No se pudo actualizar el viaje
+      destroy:
+        success: Viaje eliminado exitosamente
+      show: Detalle de viaje
+      edit: Editar viaje especial
+      create:
+        success: Viaje creado exitosamente
+  views:
+    special_trips:
+      new: Carga individual
+      sidebar: S. de viaje
+      index: Viajes especiales
+      aditionals: Adicionales
+      specials: Carga de v. especial
+      buttons:
+        create: Crear solicitud
+      form_help_message: Detalle sobre la solicitud especial. Especificar un pasajero titular y el número de acompañantes. En caso de requerir viaje de retorno, especificar dirección más abajo habilitando la opción de retorno.
+      special_trip_info: Información de viaje especial
+      passenger_info: Información de pasajero
+      provider_info: Información de proveedor
+      no_address_info: Sin viaje de retorno
+      address_info: Viaje de retorno
+      special_trip_comments: Comentarios
+      search:
+        placeholder: Pasajero, rut, centro de costo, etc...
+        no_result: No hay resultados que coincidan con la búsqueda
+    pagination:
+      first: "&laquo; Primera"
+      last: "Última &raquo;"
+      previous: "&lsaquo; Anterior"
+      next: "Siguiente &rsaquo;"
+      truncate: "&hellip;"
+      registers: Registros
+      special_trips: Viajes especiales
+  helpers:
+    page_entries_info:
+      one_page:
+        display_entries:
+          zero: "No %{entry_name} encontrado"
+          one: "Mostrando 1 %{entry_name}"
+          other: "Mostrando %{count} %{entry_name}"
+      more_pages:
+        display_entries: "Mostrando %{first}&nbsp;-&nbsp;%{last} de %{total}"
+  mailers:
+    special_trips:
+      assign_driver:
+        subject: Se ha asignado un conductor a su viaje especial
+      created:
+        subject: Se ha creado una viaje especial %{id}
+      approved:
+        subject: Se ha aprobado una viaje especial %{id}
+      threshold_batch:
+        subject: Viajes especiales para el pródixo día hábil %{date}
+        body: A continuación irá adjunto un documento con la lista de solicitudes de viaje a coordinar para la fecha dispuesta.
+  actions:
+    back: Volver atrás
+    edit: Editar
+    show: Ver
+    destroy: Eliminar
+    download: Descargar
+    create: Crear
+    acceptance: Aceptar

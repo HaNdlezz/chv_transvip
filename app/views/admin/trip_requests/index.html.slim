@@ -1,0 +1,45 @@
+/ = turbo_frame_tag 'trip_requests_table_content' do
+= render 'shared/flash_messages'
+.w-full
+  .flex.justify-between.items-center
+    h1.font-bold.text-4xl
+      = t('activerecord.attributes.trip_request.other')
+  br
+  .mx-auto.bg-white.dark:bg-gray-800.dark:bg-gray-800.shadow.rounded.p-4
+    .flex.flex-col.xl:flex-row.p-4.xl:p-8.justify-between.items-start.xl:items-stretch.w-full
+      .w-full.xl:w-7/12
+        = render 'shared/trip_request_search', filter_model: 'trip_requests', filter_sym: TripRequest.filter_sym
+      .w-full.xl:w-5/12
+        .grid.grid-cols-6.gap-2
+          .col-span-6.sm:col-span-1
+            / .flex.items-center.xl:pt-6
+              / button.mass-edit-btn.text-gray-600.dark:text-gray-400.p-2.border-transparent.border.bg-gray-100.dark:hover:bg-gray-600.dark:bg-gray-700.hover:bg-gray-200.cursor-pointer.rounded.focus:outline-none.focus:border-gray-800.focus:shadow-outline-gray[aria-label="Edit Table" role="button"]
+              /   img.dark:hidden[src="https://tuk-cdn.s3.amazonaws.com/can-uploader/compact_table_with_actions_and_select-svg1.svg" alt="Edit"]
+              /   img.dark:block.hidden[src="https://tuk-cdn.s3.amazonaws.com/can-uploader/compact_table_with_actions_and_select-svg1dark.svg" alt="Edit"]
+              / button.text-red-500.p-2.border-transparent.border.bg-gray-100.dark:bg-gray-700.dark:hover:bg-gray-600.hover:bg-gray-200.cursor-pointer.rounded.focus:outline-none.focus:border-gray-800.focus:shadow-outline-gray.ml-2[aria-label="delete table" role="button"]
+              /   img[src="https://tuk-cdn.s3.amazonaws.com/can-uploader/compact_table_with_actions_and_select-svg5.svg" alt="delete"]
+          .col-span-6.sm:col-span-2.xl:pt-6
+            .flex.items-center.xl:border-l.xl:border-r.border-gray-300.xl:px-6
+              p#page-view.text-base.text-gray-600.dark:text-gray-400
+                = page_entries_info @trip_requests
+                = paginate @trip_requests, window: 2, resource: @trip_requests
+          .col-span-6.sm:col-span-3.xl:pt-6
+            .grid.grid-cols-12.gap-2
+              .col-span-12.sm:col-span-6.hidden
+                = link_to t('helpers.actions.download', model: 'CSV'), admin_trip_requests_path(request.parameters.merge({ format: 'csv' })), target: '_blank', class: 'bg-gray-200 focus:outline-none border border-transparent focus:ring-2 focus:ring-offset-2 focus:ring-indigo-700 hover:bg-gray-300 rounded text-indigo-700 h-8 flex items-center text-sm justify-center'
+
+              .col-span-12.sm:col-span-12
+                = link_to t('helpers.actions.download', model: 'Excel'), admin_trip_requests_path(request.parameters.merge({ format: 'xlsx' })), target: '_blank', class: 'bg-gray-200 focus:outline-none border border-transparent focus:ring-2 focus:ring-offset-2 focus:ring-indigo-700 hover:bg-gray-300 rounded text-indigo-700 h-8 flex items-center text-sm justify-center'
+
+            .flex.flex-row.justify-end.md:pt-10
+              = link_to new_admin_trip_request_path, class:"#{'hidden' if current_user.has_role?(:provider)} text-white ml-4 cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-700 border border-transparent bg-indigo-700 transition duration-150 ease-in-out hover:bg-indigo-600 w-8 h-8 rounded flex items-center justify-center", aria: { label: "add table" }, data: { turbo: false }
+                  img[src="https://tuk-cdn.s3.amazonaws.com/can-uploader/compact_table_with_actions_and_select-svg7.svg" alt="plus"]
+    .w-full
+      button.mass-edit-btn.text-gray-600.dark:text-gray-400.p-2.border-transparent.border.bg-gray-100.dark:hover:bg-gray-600.dark:bg-gray-700.hover:bg-gray-200.cursor-pointer.rounded.focus:outline-none.focus:border-gray-800.focus:shadow-outline-gray[aria-label="Edit Table" role="button"]
+        img.dark:block.hidden.float-left src="https://tuk-cdn.s3.amazonaws.com/can-uploader/compact_table_with_actions_and_select-svg1dark.svg" alt="Edit"
+        span.float-left.ml-2 Editar
+    
+    .flex.flex-col.xl:flex-row.p-2.xl:p-2.justify-between.items-start.xl:items-stretch.w-full
+      .w-full.xl:w-12/12.flex.flex-row.items-start.xl:items-center
+        - if @trip_requests.size.positive?
+          = render 'mass_edit'

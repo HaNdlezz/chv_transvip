@@ -1,0 +1,37 @@
+es:
+  activerecord:
+    attributes:
+      trip_request_comment:
+        trip_request_comment: Comentario
+        one: Comentario
+        other: Comentario
+        user_id: Usuario
+        text: Texto
+        foundament: Adjunto
+        trip_request_id: S. de comentario
+  controllers:
+    trip_request_comments:
+      new: Nuevo comentario
+      update:
+        action:
+          one: Modificar comentario
+          other: Modificar comentario
+        success: Comentario actualizado exitosamente
+        error: No se pudo actualizar el comentario
+      destroy:
+        success: Comentario eliminado exitosamente
+      show: Detalle de comentario
+      edit: Editar comentario
+      all: Comentarios
+      create:
+        success: Comentario creado exitosamente
+        error: Error al crear comentario
+  views:
+    trip_request_comments:
+      new: Comentario
+      sidebar: Comentario
+      index: Comentario
+      buttons:
+        create: Crear solicitud
+      form_help_message: Comentarios u observaciones a considerar al momento de realizar el viaje.
+      trip_request_comment_info: Información de comentario

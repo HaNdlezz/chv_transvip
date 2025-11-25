@@ -1,0 +1,37 @@
+- if SiteConfig.default
+  .flex.flex-row.content-center
+    div.justify-center.items-start.text-center.md:text-left class="basis-2/5"
+      h1.my-4.text-5xl.font-bold.leading-tight
+        = SiteConfig.default&.main_title
+    div.text-center class="basis-3/5"
+      .md:grid.md:grid-cols-3.md:gap-6
+        .md:col-span-3
+          .px-4.sm:px-0.flex.justify-center
+            .w-96
+              br/
+              p.mt-1.text-sm style="white-space: pre-wrap;"
+                = SiteConfig.default&.main_description
+- else
+  .flex.flex-row.content-center
+    div.justify-center.items-start.text-center.md:text-left class="basis-2/5"
+      h1.my-4.text-5xl.font-bold.leading-tight ¡Bienvenid@ al Sistema de Solicitudes de Reparto y Recogida!
+
+    div.text-center class="basis-3/5"
+      .md:grid.md:grid-cols-3.md:gap-6
+        .md:col-span-3
+          .px-4.sm:px-0.flex.justify-center
+            .w-96
+              / h1.text-xl.font-large.leading-6 ¡Bienvenid@ al Sistema de Solicitudes de Reparto y Recogida!
+              br/
+              p.mt-1.text-sm style="white-space: pre-wrap;"
+                | No olvides las condiciones básicas para solicitar movilización para tus colaboradores:
+              p.mt-1.text-sm style="white-space: pre-wrap;"
+                | ⁻ El beneficio de la movilización solamente es para viajes en los siguientes horarios:
+              p.mt-1.text-sm style="white-space: pre-wrap;"
+                |   * Lunes a Viernes entre 22:00 y 07:00 horas.
+              p.mt-1.text-sm style="white-space: pre-wrap;"
+                |   * Fin de semana y/o festivos entre 22:00 y 08:00 horas.
+              p.mt-1.text-sm style="white-space: pre-wrap;"
+                | ⁻ Las solicitudes de movilización se aceptan hasta las 19:00 horas. Luego de este horario, queda a criterio del proveedor si aceptar o no el viaje.
+              p.mt-1.text-sm style="white-space: pre-wrap;"
+                | ⁻ Si el proveedor no acepta la realización del viaje, puedes solicitar un Cabify desde tu cuenta para el colaborador.

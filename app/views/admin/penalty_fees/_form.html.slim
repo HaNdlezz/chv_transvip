@@ -1,0 +1,58 @@
+.mt-5.md:mt-0.md:col-span-2
+  = form_with(model: penalty_fee, local: true, url: form_url, class: "contents", data: { turbo: false }) do |form|
+    .shadow.overflow-hidden.sm:rounded-md
+      .px-4.py-5.sm:p-6
+        .grid.grid-cols-6.gap-2
+          .col-span-2.sm:col-span-2
+            = form.label :text, class: "label block text-sm font-medium" do
+              | Tipo de usuario: 
+              = form.object.user.default_name
+              br/
+              | ID del usuario: 
+              = form.object.user_id || current_user.id
+              br/
+              | Identificado como: 
+              = (form.object.source || map_user_to_source)&.upcase
+            = form.hidden_field :user_id, value: form.object.user_id || current_user.id
+            = form.hidden_field :source, value: form.object.source || map_user_to_source
+            = form.hidden_field :trip_request_id, value: form.object.trip_request_id
+          .col-span-4.sm:col-span-4
+            .grid.grid-cols-6.gap-2
+              .col-span-2.sm:col-span-2.pt-3
+                = form.label :amount, class: "label block text-sm form-medium"
+                = form.number_field :amount, step: 1, class: "mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md"
+              .col-span-2.sm:col-span-2.pt-2
+                = form.label :state, class: "label block text-sm font-medium"
+                = form.collection_select(:state, penalty_fee_states_by_user, :last, :first, {},
+                  { class: "block shadow rounded-md border #{border(form.object, :state)} outline-none px-3 py-2 mt-2 w-full text-sm font-medium" })
+                = render 'shared/field_error', resource: form.object, field: :state
+              .col-span-2.sm:col-span-2.pt-2
+                = form.label :reason, class: "label block text-sm font-medium"
+                = form.collection_select(:reason, PenaltyFee.translate_deep_reasons(form.object.trip_request.trip_type, map_user_to_source), :last, :first, {},
+                  { class: "block shadow rounded-md border #{border(form.object, :reason)} outline-none px-3 py-2 mt-2 w-full text-sm font-medium" })
+                = render 'shared/field_error', resource: form.object, field: :reason
+
+      - if params[:action] == 'new' || params[:action] == 'show'
+        .grid.grid-cols-2
+          .col-span-1
+            - if params[:action] == 'new'
+              .px-4.py-3.text-left.sm:px-6
+                = link_to t('helpers.actions.back_to', model: t('activerecord.attributes.penalty_fee.other')), admin_trip_request_path(form.object.trip_request_id), class: "inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500", data: { turbo: false }
+          .col-span-1
+            .px-4.py-3.text-right.sm:px-6
+              button.inline-flex.justify-center.py-2.px-4.border.border-transparent.text-white.shadow-sm.text-sm.font-medium.rounded-md.bg-indigo-600.hover:bg-indigo-700.focus:outline-none.focus:ring-2.focus:ring-offset-2.focus:ring-indigo-500 type="submit"
+                = I18n.t('helpers.submit.submit', model: I18n.t('activerecord.attributes.penalty_fee.penalty_fee'))
+      - else
+        .grid.grid-cols-2
+          .col-span-1
+            .flex.flex-wrap.items-left
+              .flex.items-left
+                .px-4.py-3.sm:px-6
+                  = link_to t('helpers.actions.back_to', model: t('activerecord.attributes.penalty_fee.other')), admin_trip_request_path(form.object.trip_request_id), class: "inline-flex justify-center py-2 px-4 border dark:border-transparent bg-white shadow-sm text-sm font-medium rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500", data: { turbo: false }
+              .flex.items-left
+                .px-4.py-3.sm:px-6
+                  = link_to t('helpers.actions.show', model: t('activerecord.attributes.penalty_fee.other')), admin_penalty_fee_path(@penalty_fee), class: "inline-flex justify-center py-2 px-4 border dark:border-transparent bg-white shadow-sm text-sm font-medium rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500", data: { turbo: false }
+          .col-span-1
+            .px-4.py-3.text-right.sm:px-6
+              button.inline-flex.justify-center.py-2.px-4.border.border-transparent.text-white.shadow-sm.text-sm.font-medium.rounded-md.bg-indigo-600.hover:bg-indigo-700.focus:outline-none.focus:ring-2.focus:ring-offset-2.focus:ring-indigo-500 type="submit"
+                = I18n.t('helpers.submit.submit', model: I18n.t('activerecord.attributes.penalty_fee.penalty_fee'))

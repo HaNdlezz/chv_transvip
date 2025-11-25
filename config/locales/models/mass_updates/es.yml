@@ -1,0 +1,48 @@
+es:
+  activerecord:
+    attributes:
+      mass_update:
+        one: Actualizador masivo
+        other: Actualización masiva
+        id: ID
+        mass_update: Actualizador masivo
+        file: Documento
+        user_id: Usuario
+        user: Usuario
+        created_at: Creado
+        updated_at: Modificado
+  views:
+    mass_updates:
+      new:
+        title: Actualización masiva
+        description: Utilice un archivo para realizar una carga masiva de solicitudes de viaje
+      show:
+        title: "Validaciones carga casiva Nº: %{id}"
+        description: Puede adjuntar un nuevo archivo para su validación
+        modal:
+          title: ¿Desea crear los viajes validados?
+          description: Solo se crearan las solicitudes que hayan sido correctamente validadas
+        table:
+          passenger_dni: RUT PASAJERO
+          address: CÓDIGO DIRECCIÓN
+          scheduled_date: FECHA DE LLEGADA
+          scheduled_time: HORA DE LLEGADA
+          phone: TELÉFONO
+          email: EMAIL
+          cost_center: CENTRO COSTO COMPAÑIA
+          travel_type: TIPO DE VIAJE
+          trip_provider: PROVEEDOR
+          arrival_time_date: FECHA REAL
+          arrival_time_time: TIEMPO REAL
+          state: ESTADO
+          driver: CONDUCTOR
+        buttons:
+          update: Cargar archivo
+          create_validated: Crear validadas
+      buttons:
+        create: Actualizador masivo
+      template: Descargar plantilla con datos
+      updater:
+        title: Solicitudes de viaje
+        label: Archivo XLSM
+        description: Solo archivo xlsx, xlsm o csv proveido por el sistema

@@ -1,0 +1,44 @@
+es:
+  activerecord:
+    attributes:
+      commune:
+        one: Comuna
+        other: Comunas
+        id: ID
+        commune: Comuna
+        name: Nombre
+        available: disponibilidad
+        created_at: Creado
+        updated_at: Modificado
+        short_list_cont: Seleccionable
+        short_list_conts:
+          true: Seleccionable
+          false: No seleccionable
+        availables:
+          true: Disponible
+          false: No disponible
+  controllers:
+    communes:
+      new: Nuevo comuna
+      create:
+        success: Comuna creado exitosamente
+      update:
+        success: Comuna actualizado exitosamente
+      destroy:
+        success: Comuna eliminado exitosamente
+  views:
+    communes:
+      index: Comunas
+      region: Región
+      commune_info: Información de la comúna
+      region_info: Información de región
+      buttons:
+        create: Crear comuna
+      search:
+        placeholder: Nombre
+  actions:
+    back: Volver atrás
+    edit: Editar
+    show: Ver
+    destroy: Eliminar
+    download: Descargar

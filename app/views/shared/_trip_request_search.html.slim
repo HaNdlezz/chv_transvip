@@ -1,0 +1,53 @@
+= search_form_for @q, url: send("admin_#{filter_model}_path"), class: "contents", data: { turbo: 'false' } do |f|
+  = f.check_box :special_eq, class: 'hidden'
+  = f.check_box :aditional_eq, class: 'hidden'
+  .grid.grid-cols-12.gap-2.mb-6
+    - if filter_model == 'trip_requests'
+      .col-span-12.sm:col-span-3
+        = f.label filter_sym, 'Buscador'
+        = f.search_field filter_sym,
+          placeholder: I18n.t("views.#{filter_model}.search.placeholder"),
+          class: 'block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mr-2 w-full text-sm font-medium'
+      .col-span-12.sm:col-span-3
+        = f.label filter_sym, 'Estado'
+        = f.collection_select(:state_eq, TripRequest.translate_enum(:states), :last, :first, { include_blank: true },
+          { class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mr-2 w-full text-sm font-medium" })
+      .col-span-12.sm:col-span-3
+        = f.label filter_sym, 'Tipo'
+        = f.collection_select(:trip_type_eq, TripRequest.translate_enum(:trip_types), :last, :first, { include_blank: true },
+          { class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mr-2 w-full text-sm font-medium" })
+      .col-span-12.sm:col-span-3
+        = f.label filter_sym, 'Comuna'
+        = f.collection_select(:address_commune_id_in, Commune.short_list.pluck(:name, :id), :last, :first, { include_blank: true },
+          { class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mr-2 w-full text-sm font-medium", "multiple": true, size: "1", "data-te-select-init": true })
+      .col-span-12.sm:col-span-3
+        = f.label filter_sym, 'Desde'
+        = f.datetime_field (filter_model == 'trip_requests' ? :scheduled_time_gteq : :created_at_gteq),
+          class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mr-2 w-full text-sm font-medium"
+      .col-span-12.sm:col-span-3
+        = f.label filter_sym, 'Hasta'
+        = f.datetime_field (filter_model == 'trip_requests' ? :scheduled_time_lteq : :created_at_lteq),
+          class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 w-full text-sm font-medium"
+    - else
+      .col-span-12.sm:col-span-4
+        = f.label filter_sym, 'Buscador'
+        = f.search_field filter_sym,
+          placeholder: I18n.t("views.#{filter_model}.search.placeholder"),
+          class: 'block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mr-2 w-full text-sm font-medium'
+      .col-span-12.sm:col-span-2
+        = f.label filter_sym, 'Desde'
+        = f.datetime_field (filter_model == 'trip_requests' ? :scheduled_time_gteq : :created_at_gteq),
+          class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mr-2 w-full text-sm font-medium"
+      .col-span-12.sm:col-span-2
+        = f.label filter_sym, 'Hasta'
+        = f.datetime_field (filter_model == 'trip_requests' ? :scheduled_time_lteq : :created_at_lteq),
+          class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 w-full text-sm font-medium"
+    .col-span-12.sm:col-span-2
+      = label_tag 'Por página'
+      = collection_select(:paginator, :per_page, [[20, 20], [35, 35], [50, 50], [100, 100], [250, 250]], :last, :first, { include_blank: false },
+        { class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mr-2 w-full text-sm font-medium" })
+    .col-span-6.sm:col-span-1.pt-8.content-center
+      = link_to send("admin_#{filter_model}_path"), class: "justify-center py-2 border border-transparent shadow-sm text-sm font-medium rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" do
+        = t('helpers.actions.clear')
+    .col-span-6.sm:col-span-2.pt-6.content-center
+      = f.submit class: "justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 ml-2"

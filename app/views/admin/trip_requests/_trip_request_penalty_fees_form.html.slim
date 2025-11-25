@@ -1,0 +1,35 @@
+= render 'penalty_fees_table', penalty_fees: @trip_request.penalty_fees
+
+- if edit?
+  -  @trip_request.penalty_fees.new(user_id: current_user.id)
+  = form.fields_for :penalty_fees do |penalty_fee_form|
+    - next unless penalty_fee_form.object.id.blank?
+
+    .grid.grid-cols-6.gap-2
+      .col-span-2.sm:col-span-2
+        = penalty_fee_form.label :text, class: "label block text-sm font-medium" do
+          | Tipo de usuario: 
+          = penalty_fee_form.object.user.default_name
+          br/
+          | ID del usuario: 
+          = current_user.id
+          br/
+          | Identificado como: 
+          = map_user_to_source&.upcase
+        = penalty_fee_form.hidden_field :user_id, value: current_user.id
+        = penalty_fee_form.hidden_field :source, value: map_user_to_source
+      .col-span-4.sm:col-span-4
+        .grid.grid-cols-6.gap-2
+          .col-span-2.sm:col-span-2.pt-3
+            = penalty_fee_form.label :amount, class: "label block text-sm form-medium"
+            = penalty_fee_form.number_field :amount, step: 1, class: "mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md"
+          .col-span-2.sm:col-span-2.pt-2
+            = penalty_fee_form.label :state, class: "label block text-sm font-medium"
+            = penalty_fee_form.collection_select(:state, penalty_fee_states_by_user, :last, :first, {},
+              { class: "block shadow rounded-md border #{border(penalty_fee_form.object, :state)} outline-none px-3 py-2 mt-2 w-full text-sm font-medium" })
+            = render 'shared/field_error', resource: penalty_fee_form.object, field: :state
+          .col-span-2.sm:col-span-2.pt-2
+            = penalty_fee_form.label :reason, class: "label block text-sm font-medium"
+            = penalty_fee_form.collection_select(:reason, PenaltyFee.translate_deep_reasons(@trip_request.trip_type, map_user_to_source), :last, :first, {},
+              { class: "block shadow rounded-md border #{border(penalty_fee_form.object, :reason)} outline-none px-3 py-2 mt-2 w-full text-sm font-medium" })
+            = render 'shared/field_error', resource: penalty_fee_form.object, field: :reason

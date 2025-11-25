@@ -1,0 +1,5 @@
+web: bin/rails server -p 3003 -b 0.0.0.0
+worker: bundle exec rake jobs:work
+js: yarn build --watch
+css: yarn build:css --watch
+css: bin/rails tailwindcss:watch

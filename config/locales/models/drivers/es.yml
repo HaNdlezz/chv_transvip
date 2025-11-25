@@ -1,0 +1,49 @@
+es:
+  activerecord:
+    attributes:
+      driver:
+        one: Conductor
+        other: Conductores
+        id: ID
+        driver: Conductor
+        full_name: Nombre
+        phone: Teléfono de contacto
+        email: Email de contacto
+        trip_provider: Proveedor de viajes
+        trip_provider_id: Proveedor de viajes
+        dni: Identificación
+        vehicle_brand: Marca del vehículo
+        vehicle_model: Modelo del vehículo
+        vehicle_identification: Patente del vehículo
+        vehicle_description: Descripción del vehículo
+        created_at: Creado
+        updated_at: Modificado
+  views:
+    drivers:
+      index: Conductores
+      driver: Conductor
+      driver_info: Información del conductor
+      buttons:
+        create: Crear conductor
+      form:
+        placeholder: Seleccione un conductor
+      search:
+        no_result: No hay resultados que coincidan con la búsqueda
+        placeholder: Buscar por nombre, identificación, email de contacto, teléfono de contacto, marca del vehículo, modelo del vehículo, patente del vehículo, descripción del vehículo...
+  controllers:
+    penalty_fees:
+      new: Nueva multa
+      update:
+        action:
+          one: Modificar multa
+          other: Modificar multa
+        success: Multa actualizada exitosamente
+        error: No se pudo actualizar el multa
+      destroy:
+        success: Multa eliminada exitosamente
+      show: Detalle de multa
+      edit: Editar multa
+      all: Multas
+      create:
+        success: Multa creado exitosamente
+        error: Error al crear multa

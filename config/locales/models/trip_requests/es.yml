@@ -1,0 +1,161 @@
+es:
+  activerecord:
+    attributes:
+      trip_request:
+        trip_request: Solicitud de viaje
+        one: Solicitud de viaje
+        other: Solicitudes de viaje
+        address: Dirección
+        id: ID
+        passenger: Nombre pasajero
+        passenger_rut: RUT pasajero
+        requesting_area: Área solicitante
+        cost_center: Centro de costos
+        cost_center_name: Nombre CECO
+        user_id: Nombre Solicitante
+        trip_provider: Proveedor
+        arrival_time: Llegada real
+        contact_phone: Teléfono
+        contact_email: Email
+        scheduled_time: Fecha
+        scheduled_time_time: Hora programada salida/llegada
+        trip_type: Tipo servicio
+        aditional: Adicional
+        comments: Observaciones
+        time_track_difference: Diferencia de tiempo
+        provider_request: Solicitud de proveedor
+        provider_requests:
+          true: Si
+          false: No
+        aditionals:
+          true: Si
+          false: No
+        acceptance: Aceptación de coordinador
+        acceptances:
+          true: Si
+          false: No
+        created_at: Creado
+        updated_at: Modificado
+        trip_types:
+          delivery: Reparto
+          pickup: Recogida
+        driver: Conductor
+        state: Estado
+        cost: Costo del viaje
+        penalty_fee: Monto multa
+        penalty_fee_status: Estado de multa
+        states:
+          created: En espera
+          approved: Aprobado
+          rejected: Rechazado
+          suspended: Suspendido
+          penalty: Multado
+        penalty_fee_statuses:
+          not_applied: No aplica
+          accepted: Aceptado
+          not_accepted: Rechazado
+          applied: Aplicado
+        provider_complement: Complemento
+        transport_fee: Tarifa de transporte
+        normal: Normal
+        special: Especial
+        specials:
+          true: Si
+          false: No
+        special_trip:
+          address: Dirección de retorno
+          comeback: Retorno
+          comebacks:
+            true: Si
+            false: No
+          vehicle: Tipo de vehículo
+          vehicles:
+            van: Van
+            car: Auto
+          service: Tipo de Servicio
+          services:
+            simple: Traslado simple
+            airport: Traslado aeropuerto
+            short: Pauta corta
+            long: Pauta larga
+          companions: N° Acompañantes
+  controllers:
+    trip_requests:
+      new: Nueva solicitud de viaje
+      new_special: Carga de viaje especial
+      penalty_fee:
+        new: Detalle de multa
+        new_special: Detalle de multa
+        edit: Detalle de multa
+      update:
+        action:
+          one: Modificar solicitud de viaje
+          other: Modificar solicitudes de viaje
+        success: Viaje actualizado exitosamente
+        error: No se pudo actualizar el viaje
+      destroy:
+        success: Viaje eliminado exitosamente
+      show: Detalle de viaje
+      edit: Editar solicitud de viaje
+      create:
+        success: Viaje creado exitosamente
+  views:
+    trip_requests:
+      new: Carga individual
+      sidebar: S. de viaje
+      index: Solicitudes de viaje
+      aditionals: Solicitudes de viaje extras
+      special_trips: Solicitudes de viaje especiales
+      specials: Carga de v. especial
+      buttons:
+        create: Crear solicitud
+      form_help_message: Utilice la información personal del viaje para completar este formulario
+      penalty_fee:
+        form_help_message: Rellene la información de multa en caso de aplicar. Deje un comentario asociado con el fundamento de la misma.
+      trip_request_info: Información de viaje
+      passenger_info: Información de pasajero
+      provider_info: Información de proveedor
+      address_info: Dirección del viaje
+      trip_request_comments: Comentarios
+      trip_request_penalty_fees: Multas
+      search:
+        placeholder: Pasajero, rut, centro de costo, etc...
+        no_result: No hay resultados que coincidan con la búsqueda
+      table:
+        type_and_user: Tipo de viaje y Usuario
+    pagination:
+      first: "&laquo; Primera"
+      last: "Última &raquo;"
+      previous: "&lsaquo; Anterior"
+      next: "Siguiente &rsaquo;"
+      truncate: "&hellip;"
+      registers: Registros
+      trip_requests: Solicitudes de viaje
+  helpers:
+    page_entries_info:
+      one_page:
+        display_entries:
+          zero: "No %{entry_name} encontrado"
+          one: "Mostrando 1 %{entry_name}"
+          other: "Mostrando %{count} %{entry_name}"
+      more_pages:
+        display_entries: "Mostrando %{first}&nbsp;-&nbsp;%{last} de %{total}"
+  mailers:
+    trip_requests:
+      assign_driver:
+        subject: Se ha asignado un conductor a su solicitud de viaje
+      created:
+        subject: Se ha creado una solicitud de viaje %{id}
+      approved:
+        subject: Se ha aprobado una solicitud de viaje %{id}
+      threshold_batch:
+        subject: Solicitudes de viaje para el pródixo día hábil %{date}
+        body: A continuación irá adjunto un documento con la lista de solicitudes de viaje a coordinar para la fecha dispuesta.
+  actions:
+    back: Volver atrás
+    edit: Editar
+    show: Ver
+    destroy: Eliminar
+    download: Descargar
+    create: Crear
+    acceptance: Aceptar

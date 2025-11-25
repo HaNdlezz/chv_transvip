@@ -1,0 +1,75 @@
+.w-full
+  .flex.justify-between.items-center
+    h1.font-bold.text-4xl
+      = t('activerecord.attributes.address.other')
+  br
+  .mx-auto.bg-white.dark:bg-gray-800.dark:bg-gray-800.shadow.rounded.p-4
+    .flex.flex-col.lg:flex-row.p-4.lg:p-8.justify-between.items-start.lg:items-stretch.w-full
+      .w-full.lg:w-1/3.flex.flex-col.lg:flex-row.items-start.lg:items-center
+        .flex.items-center
+            p#page-view.text-base.text-gray-600.dark:text-gray-400
+        / here must be filters
+        / .flex.items-center
+        /   button.text-gray-600.dark:text-gray-400.p-2.border-transparent.border.bg-gray-100.dark:hover:bg-gray-600.dark:bg-gray-700.hover:bg-gray-200.cursor-pointer.rounded.focus:outline-none.focus:border-gray-800.focus:shadow-outline-gray[aria-label="Edit Table" role="button"]
+        /     img.dark:hidden[src="https://tuk-cdn.s3.amazonaws.com/can-uploader/compact_table_with_actions_and_select-svg1.svg" alt="Edit"]
+        /     img.dark:block.hidden[src="https://tuk-cdn.s3.amazonaws.com/can-uploader/compact_table_with_actions_and_select-svg1dark.svg" alt="Edit"]
+        /   button.text-gray-600.dark:text-gray-400.mx-2.p-2.border-transparent.border.bg-gray-100.dark:hover:bg-gray-600.dark:bg-gray-700.hover:bg-gray-200.cursor-pointer.rounded.focus:outline-none.focus:border-gray-800.focus:shadow-outline-gray[aria-label="table settings" role="button"]
+        /     img.dark:hidden[src="https://tuk-cdn.s3.amazonaws.com/can-uploader/compact_table_with_actions_and_select-svg2.svg" alt="settings"]
+        /     img.dark:block.hidden[src="https://tuk-cdn.s3.amazonaws.com/can-uploader/compact_table_with_actions_and_select-svg2dark.svg" alt="settings"]
+        /   button.text-gray-600.dark:text-gray-400.mr-2.p-2.border-transparent.border.bg-gray-100.dark:hover:bg-gray-600.dark:bg-gray-700.hover:bg-gray-200.cursor-pointer.rounded.focus:outline-none.focus:border-gray-800.focus:shadow-outline-gray[aria-label="Bookmark" role="button"]
+        /     img.dark:hidden[src="https://tuk-cdn.s3.amazonaws.com/can-uploader/compact_table_with_actions_and_select-svg3.svg" alt="Bookmark"]
+        /     img.dark:block.hidden[src="https://tuk-cdn.s3.amazonaws.com/can-uploader/compact_table_with_actions_and_select-svg3dark.svg" alt="Bookmark"]
+        /   button.text-gray-600.dark:text-gray-400.mr-2.p-2.border-transparent.border.bg-gray-100.dark:hover:bg-gray-600.dark:bg-gray-700.hover:bg-gray-200.cursor-pointer.rounded.focus:outline-none.focus:border-gray-800.focus:shadow-outline-gray[aria-label="copy table" role="button"]
+        /     img.dark:hidden[src="https://tuk-cdn.s3.amazonaws.com/can-uploader/compact_table_with_actions_and_select-svg4.svg" alt=""]
+        /     img.dark:block.hidden[src="https://tuk-cdn.s3.amazonaws.com/can-uploader/compact_table_with_actions_and_select-svg4dark.svg" alt=""]
+        /   button.text-red-500.p-2.border-transparent.border.bg-gray-100.dark:bg-gray-700.dark:hover:bg-gray-600.hover:bg-gray-200.cursor-pointer.rounded.focus:outline-none.focus:border-gray-800.focus:shadow-outline-gray[aria-label="delete table" role="button"]
+        /     img[src="https://tuk-cdn.s3.amazonaws.com/can-uploader/compact_table_with_actions_and_select-svg5.svg" alt="delete"]
+      .w-full.lg:w-2/3.flex.flex-col.lg:flex-row.items-start.lg:items-center.justify-end
+        / .flex.items-center.lg:border-l.lg:border-r.border-gray-300.py-3.lg:py-0.lg:px-6
+        /   p#page-view.text-base.text-gray-600.dark:text-gray-400
+        .flex.items-center.lg:border-l.lg:border-r.border-gray-300.py-3.lg:py-0.lg:px-6    
+          p#page-view.text-base.text-gray-600.dark:text-gray-400
+            = page_entries_info @addresses
+            = paginate @addresses, window: 2, resource: @addresses
+        .lg:ml-6.flex.items-center
+          = render 'shared/download_buttons', entity: 'addresses'
+          = link_to new_admin_address_path, class:'text-white ml-4 cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-700 border border-transparent bg-indigo-700 transition duration-150 ease-in-out hover:bg-indigo-600 w-8 h-8 rounded flex items-center justify-center[role="button" aria-label="add table"]', data: { turbo: false }
+              img[src="https://tuk-cdn.s3.amazonaws.com/can-uploader/compact_table_with_actions_and_select-svg7.svg" alt="plus"]
+    .w-full.overflow-x-scroll
+      table.min-w-full.bg-white.dark:bg-gray-800
+        thead
+          tr.w-full.h-16.border-gray-300.border-b.py-8
+            / th.pl-8.text-gray-600.dark:text-gray-400.font-normal.pr-6.text-left.text-sm.tracking-normal.leading-4
+            /   input.cursor-pointer.relative.w-5.h-5.border.rounded.border-gray-400.bg-white.dark:bg-gray-800.focus:outline-none.focus:outline-none.focus:ring-2.focus:ring-gray-400[placeholder="check box" type="checkbox" onclick="checkAll(this)"]
+            th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+              = t('activerecord.attributes.address.passenger')
+            th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+              = t('activerecord.attributes.address.street')
+            th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+              = t('activerecord.attributes.address.number')
+            th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+              = t('activerecord.attributes.address.complement')
+            th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+              = t('activerecord.attributes.address.kind')
+            th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+              = t('activerecord.attributes.address.commune')
+
+        tbody
+          - @addresses.each do |address|
+              tr.h-24.border-gray-300.border-b
+                / td.pl-8.pr-6.text-left.whitespace-no-wrap.text-sm.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+                /   input.cursor-pointer.relative.w-5.h-5.border.rounded.border-gray-400.bg-white.dark:bg-gray-800.focus:outline-none.focus:outline-none.focus:ring-2.focus:ring-gray-400[placeholder="check box" type="checkbox" onclick="tableInteract(this)"]
+                td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+                  = address.passenger&.full_name
+                td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+                  = address.street.to_s[0..50]
+                td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+                  = address.number
+                td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+                  = address.complement.to_s[0..50]
+                td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+                  = address.translated_kind
+                td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+                  = address.commune&.name
+
+                = render 'dropdown_actions', resource: address

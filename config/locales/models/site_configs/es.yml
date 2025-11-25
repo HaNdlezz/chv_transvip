@@ -1,0 +1,36 @@
+es:
+  activerecord:
+    attributes:
+      site_config:
+        one: Configuración del sitio
+        other: Configuraciones del sitio
+        site_config: Configuración del sitio
+        id: ID
+        main_title: Título pantalla principal
+        main_description: Descripción pantalla principal
+        created_at: Creado
+        updated_at: Modificado
+  controllers:
+    site_configs:
+      new: Nuevo configuración del sitio
+      create:
+        success: Configuración del sitio creado exitosamente
+      update:
+        success: Configuración del sitio actualizado exitosamente
+      destroy:
+        success: Configuración del sitio eliminado exitosamente
+  views:
+    site_configs:
+      index: Configuraciones del sitio
+      site_config: Configuración del sitio
+      site_config_info: Información de configuración del sitio
+      buttons:
+        create: Crear configuración del sitio
+      search:
+        placeholder: Buscar por nombre
+  actions:
+    back: Volver atrás
+    edit: Editar
+    show: Ver
+    destroy: Eliminar
+    download: Descargar

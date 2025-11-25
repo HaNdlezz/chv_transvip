@@ -1,0 +1,56 @@
+# PostgreSQL. Versions 9.3 and up are supported.
+#
+# Install the pg driver:
+#   gem install pg
+# On macOS with Homebrew:
+#   gem install pg -- --with-pg-config=/usr/local/bin/pg_config
+# On macOS with MacPorts:
+#   gem install pg -- --with-pg-config=/opt/local/lib/postgresql84/bin/pg_config
+# On Windows:
+#   gem install pg
+#       Choose the win32 build.
+#       Install PostgreSQL and put its /bin directory on your path.
+#
+# Configure Using Gemfile
+# gem 'pg'
+#
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  # For details on connection pooling, see Rails configuration guide
+  # https://guides.rubyonrails.org/configuring.html#database-pooling
+  database: <%= ENV.fetch("POSTGRES_DB") { "chv_transvip_development" } %>
+  username: <%= ENV.fetch("POSTGRES_USER") { "postgres" } %>
+  password: <%= ENV.fetch("POSTGRES_PASSWORD") { "password" } %>
+  host: <%= ENV.fetch("POSTGRES_HOST") { "postgres" } %>
+  port: <%= ENV.fetch("POSTGRES_PORT") { 5432 } %>
+  # http://guides.rubyonrails.org/configuring.html#database-pooling
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: chv_transvip_development
+
+test:
+  <<: *default
+  database: chv_transvip_test
+
+staging:
+  adapter: postgresql
+  encoding: unicode
+  port: <%= Rails.application.credentials.dig(:staging, :database, :port) %>
+  host: <%= Rails.application.credentials.dig(:staging, :database, :host) %>
+  database: <%= Rails.application.credentials.dig(:staging, :database, :db_name) %>
+  username: <%= Rails.application.credentials.dig(:staging, :database, :username) %>
+  password: <%= Rails.application.credentials.dig(:staging, :database, :password) %>
+  pool: 10
+
+production:
+  adapter: postgresql
+  encoding: unicode
+  port: <%= Rails.application.credentials.dig(:production, :database, :port) %>
+  host: <%= Rails.application.credentials.dig(:production, :database, :host) %>
+  database: <%= Rails.application.credentials.dig(:production, :database, :db_name) %>
+  username: <%= Rails.application.credentials.dig(:production, :database, :username) %>
+  password: <%= Rails.application.credentials.dig(:production, :database, :password) %>
+  pool: 50

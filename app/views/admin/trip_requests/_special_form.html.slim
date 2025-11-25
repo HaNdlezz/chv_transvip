@@ -1,0 +1,32 @@
+= form.fields_for :special_trip do |special_trip_form|
+  .grid.grid-cols-6.gap-6
+    .col-span-6.sm:col-span-3
+      = special_trip_form.label :vehicle, class: "label block text-sm font-medium"
+      = special_trip_form.collection_select(:vehicle, SpecialTrip.translated_vehicles, :second, :first, {},
+        { class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full text-sm font-medium" })
+      = render 'shared/field_error', resource: special_trip, field: :vehicle
+    .col-span-6.sm:col-span-3
+      = special_trip_form.label :service, class: "label block text-sm font-medium"
+      = special_trip_form.collection_select(:service, SpecialTrip.translated_services, :second, :first, {},
+        { class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full text-sm font-medium" })
+      = render 'shared/field_error', resource: special_trip, field: :service
+    .col-span-6.sm:col-span-3
+      = special_trip_form.label :companions, class: "label block text-sm font-medium"
+      = special_trip_form.number_field :companions, class: "mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md"
+      = render 'shared/field_error', resource: special_trip, field: :companions
+    .col-span-6.sm:col-span-3
+      = special_trip_form.label :comeback, class: "label block text-sm font-medium"
+      = special_trip_form.check_box :comeback, class: "comeback--qa-anchor block shadow rounded-md border #{border(special_trip, :comeback)} outline-none px-3 py-2 mt-2 checked:bg-blue-500 text-sm font-medium"
+      = render 'shared/field_error', resource: special_trip, field: :comeback
+  - if @trip_request.special_trip&.address
+    .hidden.sm:block aria-hidden="true" 
+      .py-5
+    - @custom_address_id = 'addressCommuneSpecialTrip'
+    .special-trip-address-container.hidden.transition.ease-in-out.delay-150.transition-2
+      .md:grid.md:grid-cols-3.md:gap-6
+        .md:col-span-3
+          .px-4.sm:px-0
+            h3.text-lg.font-medium.leading-6 = t("controllers.addresses.special_trip.#{kind_of_form}")
+            p.mt-1.text-sm = t('views.addresses.special_trip.form_help_message')
+        .mt-5.md:mt-0.md:col-span-3
+          = render('addresses_form', form: special_trip_form, address: @trip_request.special_trip.address)

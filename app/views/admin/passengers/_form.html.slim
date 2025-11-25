@@ -1,0 +1,70 @@
+.mt-5.md:mt-0.md:col-span-2
+  = form_with(model: passenger, local: true, url: @form_url, class: "contents", data: { turbo: false }) do |form|
+    .shadow.overflow-hidden.sm:rounded-md
+      .px-4.py-5.sm:p-6
+        .grid.grid-cols-6.gap-6
+          .col-span-6.sm:col-span-3
+            = form.label :full_name, class: "label block text-sm font-medium"
+            = form.text_field :full_name, class: "mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md", autocomplete: "full_name"
+          .col-span-6.sm:col-span-3
+            = form.label :dni, class: "label block text-sm font-medium"
+            = form.text_field :dni, class: "mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md", autocomplete: "dni"
+          .col-span-6.sm:col-span-3
+            = form.label :phone, class: "label block text-sm font-medium"
+            = form.text_field :phone, class: "mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md", autocomplete: "phone"
+          .col-span-6.sm:col-span-3
+            = form.label :email, class: "label block text-sm font-medium"
+            = form.text_field :email, class: "mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md", autocomplete: "email"
+          - if current_user.has_role? :admin
+            .col-span-6.sm:col-span-3
+              = form.label :boss_identifier, class: "label block text-sm font-medium"
+              = form.text_field :boss_identifier, class: "mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md", autocomplete: "boss_identifier"
+          .col-span-6.sm:col-span-3
+            = form.label :charge_description, class: "label block text-sm font-medium"
+            = form.text_field :charge_description, class: "mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md", autocomplete: "charge_description"
+          .col-span-6.sm:col-span-3
+            = form.label :unit, class: "label block text-sm font-medium"
+            = form.text_field :unit, class: "mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md", autocomplete: "unit"
+          .col-span-6.sm:col-span-3
+            = form.label :unit_description, class: "label block text-sm font-medium"
+            = form.text_field :unit_description, class: "mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md", autocomplete: "unit_description"
+          .col-span-6.sm:col-span-3
+            = form.label :gender, class: "label block text-sm font-medium"
+            = form.collection_select(:kind, Passenger.translated_genders, :second, :first, {},
+              { class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full text-sm font-medium" })
+          - if current_user.has_role? :admin
+            .col-span-6.sm:col-span-3
+              = form.label :user_id, class: "label block text-sm font-medium"
+              = form.collection_select(:user_id, User.all.pluck(:username, :id), :second, :first, {},
+                { class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full text-sm font-medium" })
+          .col-span-6.sm:col-span-3
+            = form.label :active, class: "label block text-sm font-medium"
+            = form.collection_select(:active, %w(true false).map{|opt| [t("activerecord.attributes.passenger.actives.#{opt}"), opt]}, :second, :first, {},
+              { class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full text-sm font-medium" })
+          .col-span-6.sm:col-span-3
+            = form.label :external, class: "label block text-sm font-medium"
+            = form.collection_select(:external, %w(true false).map{|opt| [t("activerecord.attributes.passenger.externals.#{opt}"), opt]}, :second, :first, {},
+              { class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full text-sm font-medium" })
+      - if params[:action] == 'new'
+        .grid.grid-cols-2
+          .col-span-1
+            .px-4.py-3.text-left.sm:px-6
+              = link_to t('helpers.actions.back_to', model: t('activerecord.attributes.passenger.other')), admin_passengers_path, class: "inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500", data: { turbo: false }
+          .col-span-1
+            .px-4.py-3.text-right.sm:px-6
+              button.inline-flex.justify-center.py-2.px-4.border.border-transparent.text-white.shadow-sm.text-sm.font-medium.rounded-md.bg-indigo-600.hover:bg-indigo-700.focus:outline-none.focus:ring-2.focus:ring-offset-2.focus:ring-indigo-500 type="submit"
+                = I18n.t('helpers.submit.submit', model: I18n.t('activerecord.attributes.passenger.passenger'))
+      - else
+        .grid.grid-cols-2
+          .col-span-1
+            .flex.flex-wrap.items-left
+              .flex.items-left
+                .px-4.py-3.sm:px-6
+                  = link_to t('helpers.actions.back_to', model: t('activerecord.attributes.passenger.other')), admin_passengers_path, class: "inline-flex justify-center py-2 px-4 border dark:border-transparent bg-white shadow-sm text-sm font-medium rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500", data: { turbo: false }
+              .flex.items-left
+                .px-4.py-3.sm:px-6
+                  = link_to t('helpers.actions.show', model: t('activerecord.attributes.passenger.other')), admin_passenger_path(@passenger), class: "inline-flex justify-center py-2 px-4 border dark:border-transparent bg-white shadow-sm text-sm font-medium rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500", data: { turbo: false }
+          .col-span-1
+            .px-4.py-3.text-right.sm:px-6
+              button.inline-flex.justify-center.py-2.px-4.border.border-transparent.text-white.shadow-sm.text-sm.font-medium.rounded-md.bg-indigo-600.hover:bg-indigo-700.focus:outline-none.focus:ring-2.focus:ring-offset-2.focus:ring-indigo-500 type="submit"
+                = I18n.t('helpers.submit.submit', model: I18n.t('activerecord.attributes.passenger.passenger'))

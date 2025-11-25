@@ -1,0 +1,96 @@
+.px-4.py-5.sm:p-6
+  - if show_addresses
+    h2.text-xl.mb-6 style="font-size: x-large;" = "#{t('views.passengers.passenger_info')}: #{passenger.id}"
+  .grid.grid-cols-6.gap-6.mb-6
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.passenger.full_name')}: "
+      span.text-sm.font-medium
+        = passenger.full_name
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.passenger.dni')}: "
+      span.text-sm.font-medium
+        = passenger.dni
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.passenger.phone')}: "
+      span.text-sm.font-medium 
+        = passenger.formated_phone
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium 
+        = "#{t('activerecord.attributes.passenger.email')}: "
+      span.text-sm.font-medium 
+        = passenger.email
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium 
+        = "#{t('activerecord.attributes.passenger.gender')}: "
+      span.text-sm.font-medium 
+        = passenger.translated_gender
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium 
+        = "#{t('activerecord.attributes.passenger.active')}: "
+      span.text-sm.font-medium 
+        = passenger.translated_active
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium 
+        = "#{t('activerecord.attributes.passenger.external')}: "
+      span.text-sm.font-medium 
+        = passenger.translated_external
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.passenger.user_id')}: "
+      span.text-sm.font-medium
+        = passenger.user&.username
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.passenger.boss_identifier')}: "
+      span.text-sm.font-medium
+        = passenger&.boss_identifier
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.passenger.charge_description')}: "
+      span.text-sm.font-medium
+        = passenger&.charge_description
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.passenger.unit')}: "
+      span.text-sm.font-medium
+        = passenger&.unit
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.passenger.unit_description')}: "
+      span.text-sm.font-medium
+        = passenger&.unit_description
+
+  - if show_addresses
+    .grid.grid-cols-2
+      .col-span-1.justify-items-start
+        h2.mb-6 style="font-size: x-large;"
+          = "#{t('views.passengers.addresses')}: "
+      .col-span-1.justify-items-end
+        = link_to new_admin_address_path(passenger_id: passenger.id), class:'text-white ml-4 cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-700 border border-transparent bg-indigo-700 transition duration-150 ease-in-out hover:bg-indigo-600 w-8 h-8 rounded flex items-center justify-center[role="button" aria-label="add table"]', data: { turbo: false }
+          img[src="https://tuk-cdn.s3.amazonaws.com/can-uploader/compact_table_with_actions_and_select-svg7.svg" alt="plus"]
+    - passenger.addresses.each do |address|
+      = render 'admin/addresses/address', address: address, show_passenger: false
+
+- if action_name == "show"
+  .grid.grid-cols-2
+    .col-span-1
+      .px-4.py-3.sm:px-6
+        = link_to I18n.t('actions.back'), admin_passengers_path,
+            class: "inline-flex justify-center py-2 px-4 border dark:border-transparent shadow-sm text-sm font-medium rounded-md text-black bg-white hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-6 focus:ring-indigo-500",
+            data: { turbo: false }
+    .col-span-1
+      .flex.flex-wrap.items-right
+        .flex.items-right
+          .px-4.py-3.sm:px-6
+            = link_to I18n.t('actions.edit'), edit_admin_passenger_path(@passenger),
+                class: "inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500",
+                data: { turbo: false }
+        .flex.items-right
+          .px-4.py-3.sm:px-6
+            = button_to I18n.t('actions.destroy'), admin_passenger_path(@passenger),
+                method: :delete,
+                class: "w-full overflow-hidden inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-red-400 hover:bg-red-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 flex",
+                data: { turbo: false, method: :delete }

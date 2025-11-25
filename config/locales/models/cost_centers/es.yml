@@ -1,0 +1,32 @@
+es:
+  activerecord:
+    attributes:
+      cost_center:
+        one: Centro de costos
+        other: Centros de costos
+        id: ID
+        cost_center: Centro de costos
+        name: Nombre
+        identification: Identificación
+        description: Descripción
+        user: Usuario
+        created_at: Creado
+        updated_at: Modificado
+        user_id: Usuario
+        boss_identifier: Jefatura
+        active: Activo
+        actives:
+          true: Activo
+          false: Inactivo
+  views:
+    cost_centers:
+      index: Centros de costos
+      cost_center: Centro de costos
+      cost_center_info: Información del centro de costos
+      buttons:
+        create: Crear centro de costos
+      form:
+        placeholder: Seleccione un centro de costos
+      search:
+        placeholder: Buscar por nombre, código o código SAP...
+        no_result: No hay resultados que coincidan con la búsqueda

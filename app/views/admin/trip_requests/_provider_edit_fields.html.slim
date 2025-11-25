@@ -1,0 +1,26 @@
+h2.mb-6 style="font-size: x-large;" = "Rellena proveedor:"
+.grid.grid-cols-6.gap-6
+  .col-span-6.sm:col-span-3
+    = form.label :arrival_time, class: "label block text-sm font-medium"
+    = form.datetime_field :arrival_time,
+        class: "block shadow rounded-md border #{border(@trip_request, :arrival_time)} outline-none px-3 py-2 mt-2 w-full text-sm font-medium"
+    = render 'shared/field_error', resource: @trip_request, field: :arrival_time
+  - if current_user.has_role? :provider
+    .col-span-6.sm:col-span-3
+      = form.label :state, class: "label block text-sm font-medium"
+      = form.collection_select(:state, trip_requests_states_by_user, :last, :first, {},
+        { class: "block shadow rounded-md border #{border(@trip_request, :state)} outline-none px-3 py-2 mt-2 w-full text-sm font-medium" })
+      = render 'shared/field_error', resource: @trip_request, field: :state
+  .col-span-6.sm:col-span-3
+    = form.label :driver, class: "label block text-sm font-medium"
+    = render 'shared/form_select', form: form, resource: @trip_request, field: :driver_id, endpoint: "/admin/drivers/drivers_for_form?trip_provider_id=#{@trip_request.trip_provider_id}"
+    = render 'shared/field_error', resource: @trip_request, field: :driver
+  .col-span-6.sm:col-span-3
+    = form.label :provider_complement, class: "label block text-sm font-medium"
+    = form.text_field :provider_complement, class: "block shadow rounded-md border #{border(@trip_request, :provider_complement)} outline-none px-3 py-2 mt-2 w-full text-sm font-medium"
+    = render 'shared/field_error', resource: @trip_request, field: :provider_complement
+  - if false
+    .col-span-6.sm:col-span-3
+      = form.label :cost, class: "label block text-sm font-medium"
+      = form.number_field  :cost, step: :any, class: "block shadow rounded-md border #{border(@trip_request, :cost)} outline-none px-3 py-2 mt-2 w-full text-sm font-medium"
+      = render 'shared/field_error', resource: @trip_request, field: :cost

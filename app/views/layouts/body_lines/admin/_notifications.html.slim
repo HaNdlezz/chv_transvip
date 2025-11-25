@@ -1,0 +1,28 @@
+.relative
+  - if current_user.notifications.size.positive? && current_user.notifications.unread.any?
+    = render 'shared/components/badge'
+  button#dropdownMenuIconButton.inline-flex.items-center.p-2.text-sm.font-medium.text-center.text-gray-900.bg-white.rounded-lg.hover:bg-gray-100.focus:ring-4.focus:outline-none.dark:text-white.focus:ring-gray-50.dark:bg-gray-800.dark:hover:bg-gray-700.dark:focus:ring-gray-600[data-dropdown-toggle="dropdownDots" type="button"]
+    svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"
+      path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"
+
+
+#dropdownDots.z-10.hidden.bg-white.divide-y.divide-gray-100.rounded-lg.shadow.w-44.dark:bg-gray-700.dark:divide-gray-600 style='min-width: 200px;'
+  ul.py-2.text-sm.text-gray-700.dark:text-gray-200[aria-labelledby="dropdownMenuIconButton"]
+    - if current_user.notifications.size.positive?
+      - current_user.notifications.last(10).each do |notification|
+        li.relative
+          - if notification.read_at.blank?
+            = render 'shared/components/badge'
+          = link_to admin_notification_path(notification), data: { turbo: false }, class: "block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" do
+            p
+              = notification.message
+    - else
+      li
+        span class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+          = t('notifiers.no_notifications')
+  .py-2
+    .relative
+      - if current_user.notifications.size.positive? && current_user.notifications.unread.any?
+        = render 'shared/components/badge'
+    = link_to '#', class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
+      = t('notifiers.see_all')

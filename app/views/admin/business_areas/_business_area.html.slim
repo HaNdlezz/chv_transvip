@@ -1,0 +1,39 @@
+.px-4.py-5.sm:p-6
+  h2.text-xl.mb-6 style="font-size: x-large;" = "#{t('views.business_areas.business_area_info')}: #{business_area.id}"
+  .grid.grid-cols-6.gap-6.mb-6
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.business_area.name')}: "
+      span.text-sm.font-medium
+        = business_area.name
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.business_area.code')}: "
+      span.text-sm.font-medium
+        = business_area.code
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.business_area.description')}: "
+      span.text-sm.font-medium
+        = business_area.description
+
+- if action_name == "show" && params[:controller] == 'business_areas'
+  .grid.grid-cols-2
+    .col-span-1
+      .px-4.py-3.sm:px-6
+        = link_to I18n.t('actions.back'), admin_business_areas_path,
+            class: "inline-flex justify-center py-2 px-4 border dark:border-transparent shadow-sm text-sm font-medium rounded-md text-black bg-white hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-6 focus:ring-indigo-500",
+            data: { turbo: false }
+    .col-span-1
+      .flex.flex-wrap.items-right
+        .flex.items-right
+          .px-4.py-3.sm:px-6
+            = link_to I18n.t('actions.edit'), edit_admin_business_area_path(business_area),
+                class: "inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500",
+                data: { turbo: false }
+        .flex.items-right
+          .px-4.py-3.sm:px-6
+            = button_to I18n.t('actions.destroy'), admin_business_area_path(business_area),
+                method: :delete,
+                class: "w-full overflow-hidden inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-red-400 hover:bg-red-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 flex",
+                data: { turbo: false, method: :delete }

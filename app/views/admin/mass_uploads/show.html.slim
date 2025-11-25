@@ -1,0 +1,107 @@
+div data-controller="modal" data-modal-allow-background-close="false"
+  .w-4/5.mx-auto
+    .md:grid.md:grid-cols-3.md:gap-6
+      .md:col-span-1
+        .px-4.sm:px-0
+          h3.text-lg.font-medium.leading-6 = t('views.mass_uploads.show.title', id: @mass_upload.id)
+          p.mt-1.text-sm = t('views.mass_uploads.show.description')
+          = link_to 'Descargar plantilla con datos', download_template_admin_mass_uploads_path, data: { turbo: false }, style: 'color: blue;'
+      .mt-5.md:mt-0.md:col-span-2
+        = render "uploader", mass_upload: @new_mass_upload
+    hr style="margin-top: 20px;"
+    div
+      .pt-8.flex.justify-end
+        button.bg-indigo-600.hover:bg-indigo-700.text-white.font-bold.py-3.px-6.rounded data-action="click->modal#open"
+          span = t('views.mass_uploads.show.buttons.upload')
+      .pt-8.w-full.overflow-x-scroll
+        table.min-w-full.bg-white.dark:bg-gray-800
+          thead
+            tr.w-full.h-16.border-gray-300.border-b.py-8
+              th
+              th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+                = t('views.mass_uploads.show.table.scheduled_date')
+              th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+                = t('views.mass_uploads.show.table.travel_type')
+              th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+                = t('activerecord.attributes.trip_request.user_id')
+              th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+                = t('activerecord.attributes.trip_request.requesting_area')
+              th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+                = t('activerecord.attributes.trip_request.cost_center')
+              th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+                = t('activerecord.attributes.trip_request.cost_center_name')
+              th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+                = t('activerecord.attributes.trip_request.scheduled_time_time')
+              th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+                = t('activerecord.attributes.trip_request.passenger_rut')
+              th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+                = t('activerecord.attributes.trip_request.passenger')
+              th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+                = t('activerecord.attributes.trip_request.address')
+              th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+                = t('activerecord.attributes.address.complement')
+              th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+                = t('activerecord.attributes.address.commune_id')
+              th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+                = t('activerecord.attributes.passenger.phone')
+              th.text-gray-600.dark:text-gray-400.font-bold.pr-6.text-left.text-sm.tracking-normal.leading-4[role="columnheader"]
+                = t('activerecord.attributes.trip_request.comments')
+          tbody
+            - @validated_trip_requests.each do |data|
+              - trip_request = data[:trip_request]
+              - record = data[:record]
+              tr.h-20.border-gray-300.border-b data-controller="mass-upload-preview"
+                - if trip_request.errors.any?
+                  td
+                    div.pr-4.pl-4 data-action=("mouseenter->mass-upload-preview#show mouseleave->mass-upload-preview#hide") data-mass-upload-preview-target="element"
+                      svg.jam.jam-alert.fill-red-400 height="24px" preserveaspectratio="xMinYMin" viewbox=("-2 -2 24 24") width="24px" xmlns="http://www.w3.org/2000/svg"
+                        path d=("M10 20C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm0-13a1 1 0 0 1 1 1v5a1 1 0 0 1-2 0V6a1 1 0 0 1 1-1zm0 10a1 1 0 1 1 0-2 1 1 0 0 1 0 2z")
+                - else
+                  td
+                    div.pr-4.pl-4
+                      svg.w-6.h-6 fill="none" stroke="green" viewbox=("0 0 24 24") xmlns="http://www.w3.org/2000/svg"
+                        path d=("M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z") stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                td.pl-8.pr-6.whitespace-no-wrap class=([trip_request.errors[:passenger].any? && 'bg-red-400'])
+                  p.ml-2.text-gray-800.dark:text-gray-100.tracking-normal.text-sm
+                    = trip_request.scheduled_time&.strftime('%d-%m-%Y')
+                  #tooltip data-mass-upload-preview-target="tooltip" role="tooltip"
+                    - trip_request.errors.any?
+                      - trip_request.errors.messages.each do |key, errors|
+                        == "- #{TripRequest.human_attribute_name(key)}: <br/> #{errors.join("<br/>")}<br/>"
+                td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+                  = trip_request.translated(:trip_type)
+                td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+                  = trip_request.user&.full_name
+                td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+                  = trip_request.requesting_area
+                td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+                  = trip_request.cost_center&.identification
+                td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+                  = trip_request.cost_center&.name || trip_request.cost_center&.description
+                td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+                  = trip_request.scheduled_time&.strftime('%H:%M')
+                td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+                  = trip_request.passenger&.dni
+                td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+                  = trip_request.passenger&.full_name
+                td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+                  = trip_request.address&.street_with_number
+                td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+                  = trip_request.address&.complement
+                td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+                  = trip_request.address&.commune&.name
+                td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+                  = trip_request.passenger&.phone
+                td.text-sm.pr-6.whitespace-no-wrap.text-gray-800.dark:text-gray-100.tracking-normal.leading-4
+                  = trip_request.trip_request_comments.last&.text
+
+  .hidden.animated.fadeIn.fixed.inset-0.overflow-y-auto.flex.items-center.justify-center data-action=("click->modal#closeBackground keyup@window->modal#closeWithKeyboard") data-modal-target="container" style=("z-index: 9999;") 
+    .max-h-screen.w-full.max-w-lg.relative
+      .m-1.bg-white.rounded.shadow
+        .p-8
+          h2.text-xl.mb-4 = t('views.mass_uploads.show.modal.title')
+          p.mb-4 = t('views.mass_uploads.show.modal.description')
+          .flex.justify-end.items-center.flex-wrap.mt-6
+            .pr-2
+              button.bg-gray-400.hover:bg-gray-700.text-white.font-bold.py-2.px-4.rounded data-action="click->modal#close" Cerrar
+            = link_to t('views.mass_uploads.show.buttons.create_validated'), mass_create_admin_mass_uploads_path(@mass_upload), class: "bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded", data: {confirm: 'Are you sure?', turbo: false}

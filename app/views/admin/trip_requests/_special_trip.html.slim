@@ -1,0 +1,55 @@
+
+
+h2.mb-6 style="font-size: x-large;" = "#{t('views.special_trips.special_trip_info')}:"
+.grid.grid-cols-6.gap-6.mb-6
+  .col-span-6.sm:col-span-3
+    strong.text-sm.font-medium
+      = "#{t('activerecord.attributes.special_trip.comeback')}: "
+    span.text-sm.font-medium style="float: right;"
+      = t("activerecord.attributes.special_trip.comebacks.#{special_trip.comeback}")
+  .col-span-6.sm:col-span-3
+    strong.text-sm.font-medium
+      = "#{t('activerecord.attributes.special_trip.vehicle')}: "
+    span.text-sm.font-medium style="float: right;"
+      = t("activerecord.attributes.special_trip.vehicles.#{special_trip.vehicle}")
+  .col-span-6.sm:col-span-3
+    strong.text-sm.font-medium
+      = "#{t('activerecord.attributes.special_trip.service')}: "
+    span.text-sm.font-medium style="float: right;"
+      = t("activerecord.attributes.special_trip.services.#{special_trip.service}")
+  .col-span-6.sm:col-span-3
+    strong.text-sm.font-medium
+      = "#{t('activerecord.attributes.special_trip.companions')}: "
+    span.text-sm.font-medium style="float: right;"
+      = special_trip.companions
+
+- if special_trip.address
+  h2.mb-6 style="font-size: x-large;" = "#{t('views.special_trips.address_info')}:"
+  .grid.grid-cols-6.gap-6.mb-6
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.address.street')}: "
+      span.text-sm.font-medium style="float: right;"
+        = special_trip.address.street
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.address.number')}: "
+      span.text-sm.font-medium style="float: right;"
+        = special_trip.address.number
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.address.complement')}: "
+      span.text-sm.font-medium style="float: right;"
+        = special_trip.address.complement
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium 
+        = "#{t('activerecord.attributes.address.kind')}: "
+      span.text-sm.font-medium style="float: right;"
+        = special_trip.address.translated_kind
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium 
+        = "#{t('activerecord.attributes.address.commune')}: "
+      span.text-sm.font-medium style="float: right;"
+        = special_trip.address.commune&.name
+- else
+  h5.mb-6 style="font-size: x-large;" = "#{t('views.special_trips.no_address_info')}:"

@@ -1,0 +1,2 @@
+= form_with(model: @transport_fee, local: true, url: @form_url, class: "contents", data: { turbo: false }) do |form|
+  = render "form", transport_fee: @transport_fee, kind_of_form: 'edit', form: form

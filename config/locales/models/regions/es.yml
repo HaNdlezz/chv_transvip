@@ -1,0 +1,39 @@
+es:
+  activerecord:
+    attributes:
+      region:
+        one: Región
+        other: Regiones
+        region: Región
+        id: ID
+        name: Nombre
+        available: disponibilidad
+        created_at: Creado
+        updated_at: Modificado
+        availables:
+          true: Disponible
+          false: No disponible
+  controllers:
+    regions:
+      new: Nuevo región
+      create:
+        success: Región creado exitosamente
+      update:
+        success: Región actualizado exitosamente
+      destroy:
+        success: Región eliminado exitosamente
+  views:
+    regions:
+      index: Regiones
+      region: Región
+      region_info: Información de región
+      buttons:
+        create: Crear región
+      search:
+        placeholder: Buscar por nombre
+  actions:
+    back: Volver atrás
+    edit: Editar
+    show: Ver
+    destroy: Eliminar
+    download: Descargar

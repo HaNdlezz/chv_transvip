@@ -1,0 +1,152 @@
+div id="trip_request"
+  .px-4.py-5.sm:p-6
+    h2.text-xl.mb-6 style="font-size: x-large;" = "#{t('views.trip_requests.trip_request_info')}:"
+    .grid.grid-cols-6.gap-6.mb-6
+      .col-span-6.sm:col-span-3
+        strong.text-sm.font-medium
+          = "#{t('activerecord.attributes.trip_request.trip_type')}:"
+        span.text-sm.font-medium style="float: right;"
+          = trip_request.translated(:trip_type)
+      .col-span-6.sm:col-span-3
+        strong.text-sm.font-medium
+          = "#{t('activerecord.attributes.trip_request.trip_provider')}:"
+        span.text-sm.font-medium style="float: right;"
+          = trip_request.trip_provider.name
+      .col-span-6.sm:col-span-3
+        strong.text-sm.font-medium
+          = "#{t('activerecord.attributes.trip_request.requesting_area')}:"
+        span.text-sm.font-medium style="float: right;"
+          = trip_request.requesting_area
+      .col-span-6.sm:col-span-3
+        strong.text-sm.font-medium
+          = "#{t('activerecord.attributes.trip_request.scheduled_time')}:"
+        span.text-sm.font-medium style="float: right;"  
+          = trip_request.scheduled_time&.strftime('%d-%m-%Y %H:%M')
+      .col-span-6.sm:col-span-3
+        strong.text-sm.font-medium
+          = "#{t('activerecord.attributes.trip_request.aditional')}:"
+        span.text-sm.font-medium style="float: right;"  
+          = t("activerecord.attributes.trip_request.aditionals.#{trip_request.aditional}")
+      .col-span-6.sm:col-span-3
+        strong.text-sm.font-medium
+          = "#{t('activerecord.attributes.trip_request.provider_request')}:"
+        span.text-sm.font-medium style="float: right;"  
+          = t("activerecord.attributes.trip_request.provider_requests.#{trip_request.provider_request}")
+      - if trip_request.provider_request
+        .col-span-6.sm:col-span-3
+          strong.text-sm.font-medium
+            = "#{t('activerecord.attributes.trip_request.acceptance')}:"
+          span.text-sm.font-medium style="float: right;"  
+            = t("activerecord.attributes.trip_request.acceptances.#{trip_request.acceptance}")
+
+    h2.mb-6 style="font-size: x-large;" = "#{t('views.trip_requests.address_info')}:"
+    .grid.grid-cols-6.gap-6.mb-6
+      .col-span-6.sm:col-span-3
+        strong.text-sm.font-medium
+          = "#{t('activerecord.attributes.address.street')}: "
+        span.text-sm.font-medium style="float: right;"
+          = trip_request.address.street
+      .col-span-6.sm:col-span-3
+        strong.text-sm.font-medium
+          = "#{t('activerecord.attributes.address.number')}: "
+        span.text-sm.font-medium style="float: right;"
+          = trip_request.address.number
+      .col-span-6.sm:col-span-3
+        strong.text-sm.font-medium
+          = "#{t('activerecord.attributes.address.complement')}: "
+        span.text-sm.font-medium style="float: right;"
+          = trip_request.address.complement
+      .col-span-6.sm:col-span-3
+        strong.text-sm.font-medium 
+          = "#{t('activerecord.attributes.address.kind')}: "
+        span.text-sm.font-medium style="float: right;"
+          = trip_request.address.translated_kind
+      .col-span-6.sm:col-span-3
+        strong.text-sm.font-medium 
+          = "#{t('activerecord.attributes.address.commune')}: "
+        span.text-sm.font-medium style="float: right;"
+          = trip_request.address.commune&.name
+    
+    - if trip_request.special && trip_request.special_trip
+      = render 'special_trip', special_trip: trip_request.special_trip
+
+    h2.mb-6 style="font-size: x-large;" = "#{t('views.trip_requests.passenger_info')}:"
+    .grid.grid-cols-6.gap-6
+      .col-span-6.sm:col-span-3
+        strong.text-sm.font-medium
+          = "#{t('activerecord.attributes.trip_request.passenger')}:"
+        span.text-sm.font-medium style="float: right;"
+          = trip_request.passenger.full_name
+      .col-span-6.sm:col-span-3
+        strong.text-sm.font-medium
+          = "#{t('models.passengers.dni')}:"
+        span.text-sm.font-medium style="float: right;"  
+          = trip_request.passenger.dni
+      .col-span-6.sm:col-span-3
+        strong.text-sm.font-medium
+          = "#{t('activerecord.attributes.trip_request.address')}:"
+        span.text-sm.font-medium style="float: right;"
+          = trip_request.address.full_address
+      .col-span-6.sm:col-span-3
+        strong.text-sm.font-medium
+          = "#{t('activerecord.attributes.trip_request.cost_center')}:"
+        span.text-sm.font-medium style="float: right;"  
+          = trip_request.cost_center.name
+      .col-span-6.sm:col-span-3
+        strong.text-sm.font-medium
+          = "#{t('activerecord.attributes.trip_request.contact_phone')}:"
+        span.text-sm.font-medium style="float: right;"  
+          = trip_request.contact_phone
+      .col-span-6.sm:col-span-3
+        strong.text-sm.font-medium
+          = "#{t('activerecord.attributes.trip_request.contact_email')}:"
+        span.text-sm.font-medium style="float: right;"  
+          = trip_request.contact_email
+    
+    h2.mt-6.mb-6 style="font-size: x-large;" = "#{t('views.trip_requests.provider_info')}:"
+    .grid.grid-cols-6.gap-6
+      .col-span-6.sm:col-span-3
+        strong.text-sm.font-medium 
+          = "#{t('activerecord.attributes.trip_request.arrival_time')}:"
+        span.text-sm.font-medium style="float: right;"  
+          = trip_request.arrival_time&.strftime('%d-%m-%Y %H:%M')
+      .col-span-6.sm:col-span-3
+        strong.text-sm.font-medium 
+          = "#{t('activerecord.attributes.trip_request.time_track_difference')}:"
+        span.text-sm.font-medium style="float: right;"  
+          = trip_request.time_track_difference
+      .col-span-6.sm:col-span-3
+        strong.text-sm.font-medium 
+          = "#{t('activerecord.attributes.trip_request.driver')}:"
+        span.text-sm.font-medium style="float: right;"  
+          = trip_request.driver&.full_name
+      .col-span-6.sm:col-span-3
+        strong.text-sm.font-medium 
+          = "#{t('activerecord.attributes.trip_request.cost')}:"
+        span.text-sm.font-medium style="float: right;"  
+          = orr_number_to_currency(trip_request.cost)
+      .col-span-6.sm:col-span-3
+        strong.text-sm.font-medium 
+          = "#{t('activerecord.attributes.trip_request.state')}:"
+        span.text-sm.font-medium style="float: right;"  
+          = trip_request.translated(:state)
+      .col-span-6.sm:col-span-3
+        strong.text-sm.font-medium
+          = "#{t('activerecord.attributes.trip_request.transport_fee')}:"
+        span.text-sm.font-medium style="float: right;"  
+          = orr_number_to_currency(trip_request.transport_fee)
+
+    .hidden.sm:block aria-hidden="true" 
+      .py-5
+        .border-t.border-gray-200
+    h2.mt-6.mb-6 style="font-size: x-large;" = "#{t('views.trip_requests.trip_request_penalty_fees')}:"
+    = render 'penalty_fees_table', penalty_fees: @trip_request.penalty_fees
+    = render 'admin/penalty_fees/form', penalty_fee: @my_penalty_fee, form_url: @penalty_fees_form_url
+    .hidden.sm:block aria-hidden="true" 
+      .py-5
+    h2.mt-6.mb-6 style="font-size: x-large;" = "#{t('views.trip_requests.trip_request_comments')}:"
+    = render 'comments_table', comments: @trip_request.trip_request_comments
+    = render 'admin/trip_request_comments/form', comment: @my_comment, form_url: @comments_form_url
+    .hidden.sm:block aria-hidden="true" 
+      .py-5
+        .border-t.border-gray-200

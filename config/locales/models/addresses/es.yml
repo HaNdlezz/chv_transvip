@@ -1,0 +1,39 @@
+es:
+  activerecord:
+    attributes:
+      address:
+        one: Dirección
+        other: Direcciones
+        id: ID
+        address: Dirección
+        street: Calle
+        number: Número
+        complement: Referencias
+        kind: Tipo
+        kinds:
+          principal: Principal
+          secondary: Secundaria
+        commune_id: Comuna
+        commune: Comuna
+        passenger: Pasajero
+        passenger_id: Pasajero
+        created_at: Creado
+        updated_at: Modificado
+  views:
+    addresses:
+      index: Direcciones
+      address: Dirección
+      address_info: Información de dirección
+      passenger_info: Información del pasajero
+      buttons:
+        create: Crear región
+      form_help_message: Agrega la información de dirección
+      special_trip:
+        form_help_message: Información del viaje de retorno
+  controllers:
+    addresses:
+      new: Dirección
+      edit: Dirección
+      special_trip:
+        new: Dirección de retorno
+        edit: Dirección de retorno

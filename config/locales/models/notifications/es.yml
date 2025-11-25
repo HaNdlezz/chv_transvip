@@ -1,0 +1,16 @@
+es:
+  notifiers:
+    general_notifier:
+      notification:
+        message: "Someone posted a new comment!"
+        trip_request_comments:
+          create: Nuevo comentario en el viaje %{trip_id}
+        penalty_fees:
+          create: Se ha asignado una nueva multa al viaje %{trip_id}
+          update: Una multa ha sido modificada en el viaje %{trip_id}
+        trip_requests:
+          create: Se ha creado un nuevo viaje %{trip_id}
+          updated: Se ha modificado el viaje %{trip_id}
+          after_working_hours: "Nuevo viaje fuera de horario: %{trip_id}"
+    no_notifications: Sin notificaciones
+    see_all: Ver todas

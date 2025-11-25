@@ -1,0 +1,34 @@
+.px-4.py-5.sm:p-6
+  h2.text-xl.mb-6 style="font-size: x-large;" = "#{t('views.regions.region_info')}: #{region.id}"
+  .grid.grid-cols-6.gap-6.mb-6
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.region.name')}: "
+      span.text-sm.font-medium
+        = region.name
+    .col-span-6.sm:col-span-3
+      strong.text-sm.font-medium
+        = "#{t('activerecord.attributes.region.available')}: "
+      span.text-sm.font-medium
+        = region.available
+
+- if action_name == "show" && params[:controller] == 'regions'
+  .grid.grid-cols-2
+    .col-span-1
+      .px-4.py-3.sm:px-6
+        = link_to I18n.t('actions.back'), admin_regions_path,
+            class: "inline-flex justify-center py-2 px-4 border dark:border-transparent shadow-sm text-sm font-medium rounded-md text-black bg-white hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-6 focus:ring-indigo-500",
+            data: { turbo: false }
+    .col-span-1
+      .flex.flex-wrap.items-right
+        .flex.items-right
+          .px-4.py-3.sm:px-6
+            = link_to I18n.t('actions.edit'), edit_admin_region_path(region),
+                class: "inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500",
+                data: { turbo: false }
+        .flex.items-right
+          .px-4.py-3.sm:px-6
+            = button_to I18n.t('actions.destroy'), admin_region_path(region),
+                method: :delete,
+                class: "w-full overflow-hidden inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-red-400 hover:bg-red-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 flex",
+                data: { turbo: false, method: :delete }

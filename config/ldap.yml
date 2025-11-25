@@ -1,0 +1,8 @@
+development:
+  host: <YOUR DOMAIN CONTROLLER>
+  port: 389
+  attribute: sAMAccountName
+  base: CN=Users,DC=example,DC=com
+  admin_user: CN=Administrator,CN=Users,DC=example,DC=com
+  admin_password: <admin_user password>
+  ssl: false

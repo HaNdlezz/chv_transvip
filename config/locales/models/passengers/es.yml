@@ -1,0 +1,70 @@
+es:
+  activerecord:
+    attributes:
+      passenger:
+        one: Pasajero
+        other: Pasajeros
+        id: ID
+        passenger: Pasajero
+        full_name: Nombre
+        phone: Teléfono
+        email: Email
+        dni: Rut
+        genders:
+          female: Femenino
+          male: Masculino
+        gender: Género
+        user: Usuario
+        user_id: Usuario
+        boss_identifier: Jefatura
+        charge_description: Descripción del cargo
+        unit: Unidad de negocio
+        unit_description: Descripción del negocio
+        external: Contrato
+        business_area_id: Área de negocio
+        externals:
+          true: Externo
+          false: Planta
+        active: Activo
+        actives:
+          true: Activo
+          false: Inactivo
+        created_at: Creado
+        updated_at: Modificado
+  models:
+    passengers:
+      phone: Teléfono
+      email: Email
+      dni: Rut
+      genders:
+        female: Femenino
+        male: Masculino
+      gender: Género
+  controllers:
+    passengers:
+      new: Nuevo pasajero
+      create:
+        success: Pasajero creado exitosamente
+      update:
+        success: Pasajero actualizado exitosamente
+      destroy:
+        success: Pasajero eliminado exitosamente
+  views:
+    passengers:
+      index: Pasajeros
+      addresses: Direcciones
+      passenger_info: Información de pasajero
+      buttons:
+        create: Crear pasajero
+      form:
+        placeholder: Seleccione un pasajero
+      search:
+        no_result: No hay resultados que coincidan con la búsqueda
+        placeholder: Buscar por nombre, rut, teléfono de contacto, email de contacto
+  actions:
+    back: Volver atrás
+    edit: Editar
+    show: Ver
+    destroy: Eliminar
+    download: Descargar
+    sync: Sincronizar

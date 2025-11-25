@@ -1,0 +1,14 @@
+es:
+  components:
+    sidebar:
+      menu: Menú
+      menu_groups:
+        maintainers: Mantenedores
+        config: Configuraciones
+        management: Administración
+        access: Accesos
+        created_at: Creado
+        updated_at: Modificado
+      managements:
+        users: Usuarios
+        notifications: Notificaciones
